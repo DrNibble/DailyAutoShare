@@ -228,7 +228,7 @@ DAS.DefineQuest(DAS_PIKEYS_DEFEN        , 6604) -- Defenders of the Reach
 DAS.DefineQuest(DAS_PIKEYS_NIGHT        , 6605) -- The Language of the Night
 DAS.DefineQuest(DAS_PIKEYS_LIGHT        , 6602) -- The Light of Arkthzand
 DAS.DefineQuest(DAS_PIKEYS_SHRIN        , 6606) -- The Lost Shrine
-DAS.DefineQuest(DAS_PIKEYS_REMNA        , 6600) -- Remnants of the Deep
+DAS.DefineQuest(DAS_PIKEYS_REMNA        , 6600) -- Remnants of the Deep Folk
 DAS.DefineQuest(DAS_PIKEYS_BURNA        , 6601) -- To Burn Away Evil
 DAS.DefineQuest(DAS_PIKEYS_STORM        , 6558, 6559, 6659) -- Halt the Harrowstorms
 
@@ -273,7 +273,7 @@ DAS.DefineQuest(DAS_NECROM_REENA        , 7039) -- Reenactment Gone Awry
 DAS.DefineQuest(DAS_NECROM_TRACK        , 7040) -- Tracking Nightmares
 DAS.DefineQuest(DAS_NECROM_DEVOU        , 7041) -- Devourer of Dreams
 DAS.DefineQuest(DAS_NECROM_ANCIE        , 7042) -- An Ancient Omniscience
-DAS.DefineQuest(DAS_NECROM_KNOWL        , 7043) -- Knowledge is Power
+DAS.DefineQuest(DAS_NECROM_KNOWL        , 7043) -- Arcane Residue
 DAS.DefineQuest(DAS_NECROM_BREAK        , 7044) -- Breaking the Chains
 DAS.DefineQuest(DAS_NECROM_EGGRA        , 7033) -- Egg Raider
 DAS.DefineQuest(DAS_NECROM_SNATC        , 7034) -- Snatch and Run

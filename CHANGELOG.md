@@ -8,6 +8,8 @@
 - Discovered quests are shown in the window of their zone with generic bingo codes: `+<zone>1`, `+<zone>2`, ... in ascending quest id order, or `+<zone>` for any of them. The base code is `z<zoneId>` by default (`DAS.zoneBingoBase[zoneId]`), `cyro` for Cyrodiil
 - New `DasQuestRegistry.lua` and `questData/00_QuestIds.lua`; zone files use `DAS.Q(NAME_STRING_ID)` instead of `GetString(NAME_STRING_ID)`
 - Added offline tests in `tests/` (Lua 5.1 via lupa)
+- Localisation: quest names checked against LibQuestData's per-language quest name tables (en, de, fr, es, ru, jp, zh); corrected wrong or missing names (e.g. quest 7043 is "Arcane Residue", not "Knowledge is Power"); added the 13 West Weald quests to de/fr/es/ru
+- Added Simplified Chinese (`locale/zh.lua`) and translated the menus and window texts that were still English in de/fr/es/jp. NPC names are still English where no source exists
 - Known limitation: NPC names used for auto accept/turn-in are still matched by their translated name
 
 ## 4.5.0 - released 2023-06-26, @mychaelo

@@ -541,7 +541,7 @@ local strings  = {
 	DAS_NECROM_TRACK		= "Погоня за кошмарами",	-- 7040
 	DAS_NECROM_DEVOU		= "Пожиратель сновидений",	-- 7041
 	DAS_NECROM_ANCIE		= "Древнее всеведение",		-- 7042
-	DAS_NECROM_KNOWL		= "Знание — сила",			-- 7043
+	DAS_NECROM_KNOWL		= "Магический осадок", 			-- 7043
 	DAS_NECROM_BREAK		= "Избавление от оков",		-- 7044
 	-- Exploration dailies, NPC = Ordinator Tilena
 	DAS_QUEST_TP_EXPL		= "Ординатор Тилена",		-- 113454
@@ -720,6 +720,25 @@ local strings  = {
 	DAS_SE_GARD             = "Копание в саду",              -- 6429
 	DAS_SE_FILE             = "Бумаги под литерой «Д»",      -- 6430
 	DAS_SE_AWAK             = "Грубое пробуждение",          -- 6433
+	-- Added from game data
+	DAS_WWEALD_SPINN	= "Странные сказки",
+	DAS_WWEALD_FATEE	= "Пожиратель Судеб",
+	DAS_WWEALD_TRAIN	= "Дрессировочный лагерь",
+	DAS_WWEALD_BALEF	= "Зловещие утесы",
+	DAS_WWEALD_RECOL	= "Встреча Стражей Памяти",
+	DAS_WWEALD_HAZAR	= "Опасные воды",
+	DAS_WWEALD_VENOM	= "Охота за ядом",
+	DAS_WWEALD_LOANR	= "Возврат долга",
+	DAS_WWEALD_TRINK	= "Амулеты из Предела",
+	DAS_WWEALD_CALAM	= "Катастрофическая ошибка",
+	DAS_WWEALD_STUDY	= "Изучение таррикеров",
+	DAS_WWEALD_RUINO	= "Оценка разрушений",
+	DAS_WWEALD_INCUR	= "Вторжение из Зеркальной Пустоши",
+	-- Not yet translated, English fallback
+	DAS_MENU_CB_GOLDR	= "West Weald", --TRANSLATEME
+	DAS_QUEST_WW_BOSS	= "Lieutenant Agrance", --TRANSLATEME
+	DAS_QUEST_WW_EXPL	= "Commandant Salerius", --TRANSLATEME
+	DAS_QUEST_WW_INCUR	= "Legionary Jaida", --TRANSLATEME
 }
 
 DAS_STRINGS_LOCALE.ru = strings

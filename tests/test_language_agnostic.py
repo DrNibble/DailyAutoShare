@@ -79,7 +79,7 @@ def keys_of(lua, zone):
     return lua.eval("function() local r = {} for i, v in ipairs(DAS.GetZoneQuests(%d)) do r[#r+1] = (type(v)=='table') and 'T' or tostring(v) end return table.concat(r, ',') end" % zone)()
 
 def main():
-    langs = ["en", "fr", "de", "es", "ru", "jp"]
+    langs = ["en", "fr", "de", "es", "ru", "jp", "zh"]
     rt = {l: new_runtime(l) for l in langs}
     zones = [888, 1261, 980, 726, 849, 1282, 1414, 101, 57, 19, 383]
 
@@ -209,6 +209,28 @@ def main():
         end
         return table.concat(dup, ',') end)()""")
     check(dup == "", "ids registered twice: " + dup)
+
+    # --- locale file consistency ---
+    import re as _re, os as _os
+    rx = _re.compile(r'^\s*(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"')
+    def load_loc(code):
+        d = {}
+        with open(_os.path.join(_os.path.dirname(__file__), "..", "locale", code + ".lua"), encoding="utf8") as f:
+            for line in f:
+                m = rx.match(line)
+                if m: d[m.group(1)] = m.group(2)
+        return d
+    loc = {l: load_loc(l) for l in langs}
+    params = lambda v: sorted(_re.findall(r"<<\d+>>", v))
+    for l in langs[1:]:
+        missing = [k for k in loc["en"] if k not in loc[l]]
+        # jp has no source for 13 West Weald names: English fallback is expected
+        allowed = {k for k in missing if l == "jp" and k.startswith("DAS_WWEALD_")}
+        check(not (set(missing) - allowed), "%s locale lacks keys: %s" % (l, sorted(set(missing) - allowed)[:5]))
+        extra = [k for k in loc[l] if k not in loc["en"]]
+        check(not extra, "%s locale has unknown keys: %s" % (l, extra[:5]))
+        bad = [k for k in loc[l] if k in loc["en"] and params(loc[l][k]) != params(loc["en"][k])]
+        check(not bad, "%s locale has mismatching <<n>> params: %s" % (l, bad[:5]))
 
     print("%d failure(s)" % len(failures))
     return 1 if failures else 0
