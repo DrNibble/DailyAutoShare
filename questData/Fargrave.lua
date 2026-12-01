@@ -8,19 +8,19 @@ DAS.subzones[1298] = zoneId -- False Martyrs' Folly
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies, NPC = Vaveli Indavel
-	GetString(DAS_MDAG_DANGE), -- Dangerous Business, Den of the Unmaker
-	GetString(DAS_MDAG_MINDS), -- The Mind's Eye, Den of the Unmaker
-	GetString(DAS_MDAG_UNMAK), -- Unmaker's Hoard, Den of the Unmaker
-	GetString(DAS_MDAG_CAREL), -- Careless Contamination, The Abomination Cradle
-	GetString(DAS_MDAG_RETRI), -- Retrieval Gone Awry, The Abomination Cradle
-	GetString(DAS_MDAG_PARAL), -- A Paralyzing Lesson, The Abomination Cradle
+	DAS.Q(DAS_MDAG_DANGE), -- Dangerous Business, Den of the Unmaker
+	DAS.Q(DAS_MDAG_MINDS), -- The Mind's Eye, Den of the Unmaker
+	DAS.Q(DAS_MDAG_UNMAK), -- Unmaker's Hoard, Den of the Unmaker
+	DAS.Q(DAS_MDAG_CAREL), -- Careless Contamination, The Abomination Cradle
+	DAS.Q(DAS_MDAG_RETRI), -- Retrieval Gone Awry, The Abomination Cradle
+	DAS.Q(DAS_MDAG_PARAL), -- A Paralyzing Lesson, The Abomination Cradle
 	-- Exploration dailies, NPC = Luna Beriel
-	GetString(DAS_MDAG_PROPA), -- Propaganda Suppressed, Brandfire Reformatory delve
-	GetString(DAS_MDAG_BRAND), -- Brandfire Reformatory Relics, Brandfire Reformatory delve
-	GetString(DAS_MDAG_FORGO), -- Forgotten Grave Goods, False Martyrs' Folly delve
-	GetString(DAS_MDAG_FLOWE), -- Flowers in the Folly, False Martyrs' Folly delve
-	GetString(DAS_MDAG_CLAND), -- Clandestine Communications, The Blood Pit locality
-	GetString(DAS_MDAG_DISCR), -- A Discreet Pickup, The Shambles subzone
+	DAS.Q(DAS_MDAG_PROPA), -- Propaganda Suppressed, Brandfire Reformatory delve
+	DAS.Q(DAS_MDAG_BRAND), -- Brandfire Reformatory Relics, Brandfire Reformatory delve
+	DAS.Q(DAS_MDAG_FORGO), -- Forgotten Grave Goods, False Martyrs' Folly delve
+	DAS.Q(DAS_MDAG_FLOWE), -- Flowers in the Folly, False Martyrs' Folly delve
+	DAS.Q(DAS_MDAG_CLAND), -- Clandestine Communications, The Blood Pit locality
+	DAS.Q(DAS_MDAG_DISCR), -- A Discreet Pickup, The Shambles subzone
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies, NPC = Vaveli Indavel

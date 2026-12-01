@@ -9,21 +9,21 @@ DAS.subzones[1119] = zoneId -- Desert Wind Caverns
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies : NPC = Ri'hirr
-	GetString(DAS_KITTY_WILY     ), -- The Traders' Terror
-	GetString(DAS_KITTY_DEATH    ), -- Another Day, Another Death
-	GetString(DAS_KITTY_DUO      ), -- A Dastardly Duo
-	GetString(DAS_KITTY_NIGHTMARE), -- A Waking Nightmare
-	GetString(DAS_KITTY_SWORD    ), -- Sword of the Serpent
-	GetString(DAS_KITTY_SENCHE   ), -- The Senche of Decay
+	DAS.Q(DAS_KITTY_WILY     ), -- The Traders' Terror
+	DAS.Q(DAS_KITTY_DEATH    ), -- Another Day, Another Death
+	DAS.Q(DAS_KITTY_DUO      ), -- A Dastardly Duo
+	DAS.Q(DAS_KITTY_NIGHTMARE), -- A Waking Nightmare
+	DAS.Q(DAS_KITTY_SWORD    ), -- Sword of the Serpent
+	DAS.Q(DAS_KITTY_SENCHE   ), -- The Senche of Decay
 	-- Delve dailies : NPC = Nisuzi
-	GetString(DAS_KITTY_FLAME   ), -- Dousing the Daedric Flame
-	GetString(DAS_KITTY_WIND    ), -- Wisdom in the Winds
-	GetString(DAS_KITTY_RUINS   ), -- Rifling Through Ruins
-	GetString(DAS_KITTY_HUNGRY  ), -- The Hungry Cat's Favor
-	GetString(DAS_KITTY_STAMPEDE), -- The Serpent's Stampede
-	GetString(DAS_KITTY_TEA     ), -- Tangled Tea Leaves
+	DAS.Q(DAS_KITTY_FLAME   ), -- Dousing the Daedric Flame
+	DAS.Q(DAS_KITTY_WIND    ), -- Wisdom in the Winds
+	DAS.Q(DAS_KITTY_RUINS   ), -- Rifling Through Ruins
+	DAS.Q(DAS_KITTY_HUNGRY  ), -- The Hungry Cat's Favor
+	DAS.Q(DAS_KITTY_STAMPEDE), -- The Serpent's Stampede
+	DAS.Q(DAS_KITTY_TEA     ), -- Tangled Tea Leaves
 	-- Dragon Hunt dailies : NPC = Battlereeve Tanerline
-	GetString(DAS_KITTY_DRAGON),
+	DAS.Q(DAS_KITTY_DRAGON),
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies : NPC = Ri'hirr

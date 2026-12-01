@@ -10,21 +10,21 @@ DAS.subzones[1027] = zoneId -- Artaeum
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies
-	GetString(DAS_ELF_ALCHE),
-	GetString(DAS_ELF_GRAVE),
-	GetString(DAS_ELF_QUEEN),
-	GetString(DAS_ELF_GRIFFIN),
-	GetString(DAS_ELF_SNAKE),
-	GetString(DAS_ELF_WILD),
+	DAS.Q(DAS_ELF_ALCHE),
+	DAS.Q(DAS_ELF_GRAVE),
+	DAS.Q(DAS_ELF_QUEEN),
+	DAS.Q(DAS_ELF_GRIFFIN),
+	DAS.Q(DAS_ELF_SNAKE),
+	DAS.Q(DAS_ELF_WILD),
 	-- Delve dailies
-	GetString(DAS_ELF_RELIC),
-	GetString(DAS_ELF_PILGR),
-	GetString(DAS_ELF_LIGHT),
-	GetString(DAS_ELF_SERPE),
-	GetString(DAS_ELF_MEMO),
-	GetString(DAS_ELF_ROSE),
+	DAS.Q(DAS_ELF_RELIC),
+	DAS.Q(DAS_ELF_PILGR),
+	DAS.Q(DAS_ELF_LIGHT),
+	DAS.Q(DAS_ELF_SERPE),
+	DAS.Q(DAS_ELF_MEMO),
+	DAS.Q(DAS_ELF_ROSE),
 	-- Geyser dailies
-	GetString(DAS_ELF_GEYSER),
+	DAS.Q(DAS_ELF_GEYSER),
 }
 DAS.makeBingoTable(zoneId, {
 	{"korgen", "b'korgen", "korg", "corgi"},
@@ -76,7 +76,7 @@ for id, _ in pairs(questIds) do
 	DAS_QUEST_IDS[id] = true
 end
 
-DAS.prequests[GetString(DAS_ELF_GEYSER)] = { -- Sinking Summerset
+DAS.prequests[DAS.Q(DAS_ELF_GEYSER)] = { -- Sinking Summerset
 	prequestName = GetQuestName(6165), -- The Abyssal Cabal
 	prequestId   = 6165,
 }

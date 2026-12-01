@@ -13,21 +13,21 @@ DAS.subzones[1401] = zoneId -- Apogee of the Tormenting Eye [Delve]
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies, NPC = Ordinator Nelyn
-	GetString(DAS_NECROM_REENA), -- 7039,Reenactment Gone Awry,Vro-Kuul-Sha at Deepreave Quag
-	GetString(DAS_NECROM_TRACK), -- 7040,Tracking Nightmares,Walking Nightmare at Nightmare Den
-	GetString(DAS_NECROM_DEVOU), -- 7041,Devourer of Dreams,Valkynaz Dek at Chthon Plaza
-	GetString(DAS_NECROM_ANCIE), -- 7042,An Ancient Omniscience,Prime Cataloger at Libram Cathedral
-	GetString(DAS_NECROM_KNOWL), -- 7043,Knowledge is Power,Runemaster Xiomara at Runemaster's Acropolis
-	GetString(DAS_NECROM_BREAK), -- 7044,Breaking the Chains,Corlys the Chainmaker at Clamorclap Bowl
+	DAS.Q(DAS_NECROM_REENA), -- 7039,Reenactment Gone Awry,Vro-Kuul-Sha at Deepreave Quag
+	DAS.Q(DAS_NECROM_TRACK), -- 7040,Tracking Nightmares,Walking Nightmare at Nightmare Den
+	DAS.Q(DAS_NECROM_DEVOU), -- 7041,Devourer of Dreams,Valkynaz Dek at Chthon Plaza
+	DAS.Q(DAS_NECROM_ANCIE), -- 7042,An Ancient Omniscience,Prime Cataloger at Libram Cathedral
+	DAS.Q(DAS_NECROM_KNOWL), -- 7043,Knowledge is Power,Runemaster Xiomara at Runemaster's Acropolis
+	DAS.Q(DAS_NECROM_BREAK), -- 7044,Breaking the Chains,Corlys the Chainmaker at Clamorclap Bowl
 	-- Exploration dailies, NPC = Ordinator Tilena
-	GetString(DAS_NECROM_EGGRA), -- 7033,Egg Raider,Anchre Egg Mine
-	GetString(DAS_NECROM_SNATC), -- 7034,Snatch and Run,Camonnaruhn
-	GetString(DAS_NECROM_BOUND), -- 7035,Bound in Secrecy,Quires Wind
-	GetString(DAS_NECROM_SECRR), -- 7036,Secrets Reclaimed,Disquiet Study
-	GetString(DAS_NECROM_SECRP), -- 7037,Secret Protection,Apogee of the Tormenting Eye
-	GetString(DAS_NECROM_MANIF), -- 7038,Manifesting Hope,Fathoms Drift
+	DAS.Q(DAS_NECROM_EGGRA), -- 7033,Egg Raider,Anchre Egg Mine
+	DAS.Q(DAS_NECROM_SNATC), -- 7034,Snatch and Run,Camonnaruhn
+	DAS.Q(DAS_NECROM_BOUND), -- 7035,Bound in Secrecy,Quires Wind
+	DAS.Q(DAS_NECROM_SECRR), -- 7036,Secrets Reclaimed,Disquiet Study
+	DAS.Q(DAS_NECROM_SECRP), -- 7037,Secret Protection,Apogee of the Tormenting Eye
+	DAS.Q(DAS_NECROM_MANIF), -- 7038,Manifesting Hope,Fathoms Drift
 	-- Bastion Nymic dailies : NPC = Ordinator Tandasea
-	GetString(DAS_NECROM_NYMIC), -- 7013/7056/7057/7058,Bastion Nymic,
+	DAS.Q(DAS_NECROM_NYMIC), -- 7013/7056/7057/7058,Bastion Nymic,
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies, NPC = Ordinator Nelyn

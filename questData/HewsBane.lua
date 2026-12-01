@@ -11,17 +11,17 @@ DAS.subzones[821] = zoneId -- Thieves Den
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies
-	GetString(DAS_HEWS_KOEST), -- The Lost Pearls, Syvarra of the Deep
-	GetString(DAS_HEWS_THRAL), -- Thrall Cove, Captain Virindi Slave-Taker
+	DAS.Q(DAS_HEWS_KOEST), -- The Lost Pearls, Syvarra of the Deep
+	DAS.Q(DAS_HEWS_THRAL), -- Thrall Cove, Captain Virindi Slave-Taker
 	-- Delve dailies
-	GetString(DAS_HEWS_BAHRA), -- Memories of Youth, Bahraha's Gloom
-	GetString(DAS_HEWS_SHARK), -- The Sailor's Pipe, Shark's Teeth Grotto
+	DAS.Q(DAS_HEWS_BAHRA), -- Memories of Youth, Bahraha's Gloom
+	DAS.Q(DAS_HEWS_SHARK), -- The Sailor's Pipe, Shark's Teeth Grotto
 	-- Heists
-	GetString(DAS_HEWS_HDEAD), -- Heist: Deadhollow Halls
-	GetString(DAS_HEWS_HGLIT), -- Heist: Glittering Grotto
-	GetString(DAS_HEWS_HHIDE), -- Heist: The Hideaway
-	GetString(DAS_HEWS_HSECL), -- Heist: Secluded Sewers
-	GetString(DAS_HEWS_HUNDE), -- Heist: Underground Sepulcher
+	DAS.Q(DAS_HEWS_HDEAD), -- Heist: Deadhollow Halls
+	DAS.Q(DAS_HEWS_HGLIT), -- Heist: Glittering Grotto
+	DAS.Q(DAS_HEWS_HHIDE), -- Heist: The Hideaway
+	DAS.Q(DAS_HEWS_HSECL), -- Heist: Secluded Sewers
+	DAS.Q(DAS_HEWS_HUNDE), -- Heist: Underground Sepulcher
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies
@@ -74,19 +74,19 @@ local prequestId, prequestName
 -- Reacquisition dailies prerequisite
 prequestId = 5531
 prequestName = GetQuestName(prequestId) -- Partners in Crime
-DAS.prequests[GetString(DAS_HEWS_KOEST)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_KOEST)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_HEWS_THRAL)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_THRAL)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_HEWS_BAHRA)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_BAHRA)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_HEWS_SHARK)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_SHARK)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
@@ -94,23 +94,23 @@ DAS.prequests[GetString(DAS_HEWS_SHARK)] = {
 -- Heist dailies prerequisite
 prequestId = 5582
 prequestName = GetQuestName(prequestId) -- Master of Heists
-DAS.prequests[GetString(DAS_HEWS_HDEAD)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_HDEAD)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_HEWS_HGLIT)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_HGLIT)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_HEWS_HHIDE)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_HHIDE)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_HEWS_HSECL)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_HSECL)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_HEWS_HUNDE)] = {
+DAS.prequests[DAS.Q(DAS_HEWS_HUNDE)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }

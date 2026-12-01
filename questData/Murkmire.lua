@@ -8,25 +8,25 @@ DAS.subzones[1079] = zoneId -- Vakka-Bok Xanmeer
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies
-	GetString(DAS_SLAVES_BOSS_1), -- Grave Circumstances
-	GetString(DAS_SLAVES_BOSS_2), -- Grave Expectations
-	GetString(DAS_SLAVES_BOSS_6), -- Grave Mementos
-	GetString(DAS_SLAVES_BOSS_3), -- Old Baubles
-	GetString(DAS_SLAVES_BOSS_4), -- Old Enemies
-	GetString(DAS_SLAVES_BOSS_5), -- Old Growth
+	DAS.Q(DAS_SLAVES_BOSS_1), -- Grave Circumstances
+	DAS.Q(DAS_SLAVES_BOSS_2), -- Grave Expectations
+	DAS.Q(DAS_SLAVES_BOSS_6), -- Grave Mementos
+	DAS.Q(DAS_SLAVES_BOSS_3), -- Old Baubles
+	DAS.Q(DAS_SLAVES_BOSS_4), -- Old Enemies
+	DAS.Q(DAS_SLAVES_BOSS_5), -- Old Growth
 	-- Delve dailies
-	GetString(DAS_SLAVES_DELVE_1), -- Antique Armor
-	GetString(DAS_SLAVES_DELVE_3), -- Old Scrolls
-	GetString(DAS_SLAVES_DELVE_4), -- Sacred Candles
-	GetString(DAS_SLAVES_DELVE_2), -- Grave Subject Matter
-	GetString(DAS_SLAVES_DELVE_5), -- Tools of Slaughter
-	GetString(DAS_SLAVES_DELVE_6), -- The Weight of Words
+	DAS.Q(DAS_SLAVES_DELVE_1), -- Antique Armor
+	DAS.Q(DAS_SLAVES_DELVE_3), -- Old Scrolls
+	DAS.Q(DAS_SLAVES_DELVE_4), -- Sacred Candles
+	DAS.Q(DAS_SLAVES_DELVE_2), -- Grave Subject Matter
+	DAS.Q(DAS_SLAVES_DELVE_5), -- Tools of Slaughter
+	DAS.Q(DAS_SLAVES_DELVE_6), -- The Weight of Words
 	-- Root-Whisper Village dailies
-	GetString(DAS_SLAVES_ROOT_1), -- Aloe That Heals
-	GetString(DAS_SLAVES_ROOT_2), -- Envoys Who Cower
-	GetString(DAS_SLAVES_ROOT_3), -- Leather That Protects
-	GetString(DAS_SLAVES_ROOT_4), -- Mushrooms That Nourish
-	GetString(DAS_SLAVES_ROOT_5), -- Offerings That Hide
+	DAS.Q(DAS_SLAVES_ROOT_1), -- Aloe That Heals
+	DAS.Q(DAS_SLAVES_ROOT_2), -- Envoys Who Cower
+	DAS.Q(DAS_SLAVES_ROOT_3), -- Leather That Protects
+	DAS.Q(DAS_SLAVES_ROOT_4), -- Mushrooms That Nourish
+	DAS.Q(DAS_SLAVES_ROOT_5), -- Offerings That Hide
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies
@@ -53,27 +53,27 @@ DAS.makeBingoTable(zoneId, {
 
 DAS.QuestLists[zoneId] = {
 	["boss"] = {
-		[GetString(DAS_SLAVES_BOSS_1)] = true,
-		[GetString(DAS_SLAVES_BOSS_2)] = true,
-		[GetString(DAS_SLAVES_BOSS_3)] = true,
-		[GetString(DAS_SLAVES_BOSS_4)] = true,
-		[GetString(DAS_SLAVES_BOSS_5)] = true,
-		[GetString(DAS_SLAVES_BOSS_6)] = true,
+		[DAS.Q(DAS_SLAVES_BOSS_1)] = true,
+		[DAS.Q(DAS_SLAVES_BOSS_2)] = true,
+		[DAS.Q(DAS_SLAVES_BOSS_3)] = true,
+		[DAS.Q(DAS_SLAVES_BOSS_4)] = true,
+		[DAS.Q(DAS_SLAVES_BOSS_5)] = true,
+		[DAS.Q(DAS_SLAVES_BOSS_6)] = true,
 	},
 	["delve"] = {
-		[GetString(DAS_SLAVES_DELVE_1)] = true,
-		[GetString(DAS_SLAVES_DELVE_2)] = true,
-		[GetString(DAS_SLAVES_DELVE_3)] = true,
-		[GetString(DAS_SLAVES_DELVE_4)] = true,
-		[GetString(DAS_SLAVES_DELVE_5)] = true,
-		[GetString(DAS_SLAVES_DELVE_6)] = true,
+		[DAS.Q(DAS_SLAVES_DELVE_1)] = true,
+		[DAS.Q(DAS_SLAVES_DELVE_2)] = true,
+		[DAS.Q(DAS_SLAVES_DELVE_3)] = true,
+		[DAS.Q(DAS_SLAVES_DELVE_4)] = true,
+		[DAS.Q(DAS_SLAVES_DELVE_5)] = true,
+		[DAS.Q(DAS_SLAVES_DELVE_6)] = true,
 	},
 	["root"] = {
-		[GetString(DAS_SLAVES_ROOT_1)] = true,
-		[GetString(DAS_SLAVES_ROOT_2)] = true,
-		[GetString(DAS_SLAVES_ROOT_3)] = true,
-		[GetString(DAS_SLAVES_ROOT_4)] = true,
-		[GetString(DAS_SLAVES_ROOT_5)] = true,
+		[DAS.Q(DAS_SLAVES_ROOT_1)] = true,
+		[DAS.Q(DAS_SLAVES_ROOT_2)] = true,
+		[DAS.Q(DAS_SLAVES_ROOT_3)] = true,
+		[DAS.Q(DAS_SLAVES_ROOT_4)] = true,
+		[DAS.Q(DAS_SLAVES_ROOT_5)] = true,
 	},
 }
 

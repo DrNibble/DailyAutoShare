@@ -17,21 +17,21 @@ DAS.subzones[916] = zoneId -- Skyreach Pinnacle
 
 DAS.shareables[zoneId] = {
 	-- lower Craglorn
-	GetString(DAS_CRAG_SARA    ), -- Critical Mass				↓Sara Benele		↑Sara Benele
-	GetString(DAS_CRAG_SHADA   ), -- The Fallen City of Shada	↓Greban				↑Sali'ma
-	GetString(DAS_CRAG_NEDE    ), -- The Reason We Fight		↓Nhalan				↑Tishi
-	GetString(DAS_CRAG_NEREID  ), -- Waters Run Foul			↓Ralai				↑Ralai
-	GetString(DAS_CRAG_HERMY   ), -- The Seeker's Archive		↓Ibrula				↑Ibrula
-	GetString(DAS_CRAG_ELINHIR ), -- Supreme Power				↓Fights-With-Tail	↑Minerva Lauzon
-	GetString(DAS_CRAG_TUWHACCA), -- The Trials of Rahni'Za		↓Fada at-Glina		↑Master Timen
+	DAS.Q(DAS_CRAG_SARA    ), -- Critical Mass				↓Sara Benele		↑Sara Benele
+	DAS.Q(DAS_CRAG_SHADA   ), -- The Fallen City of Shada	↓Greban				↑Sali'ma
+	DAS.Q(DAS_CRAG_NEDE    ), -- The Reason We Fight		↓Nhalan				↑Tishi
+	DAS.Q(DAS_CRAG_NEREID  ), -- Waters Run Foul			↓Ralai				↑Ralai
+	DAS.Q(DAS_CRAG_HERMY   ), -- The Seeker's Archive		↓Ibrula				↑Ibrula
+	DAS.Q(DAS_CRAG_ELINHIR ), -- Supreme Power				↓Fights-With-Tail	↑Minerva Lauzon
+	DAS.Q(DAS_CRAG_TUWHACCA), -- The Trials of Rahni'Za		↓Fada at-Glina		↑Master Timen
 	-- upper Craglorn
-	GetString(DAS_CRAG_NIRNCRUX ), -- The Blood of Nirn			↓Nendirume				↑Nendirume
-	GetString(DAS_CRAG_WORLDTRIP), -- The Gray Passage			↓The Gray Passage		↑The Gray Menhir
-	GetString(DAS_CRAG_SCALES   ), -- Iron and Scales			↓Lashburr Tooth-Breaker	↑Lashburr Tooth-Breaker
-	GetString(DAS_CRAG_NECRO    ), -- Souls of the Betrayed		↓Crusader Dalamar		↑Crusader Dalamar
-	GetString(DAS_CRAG_KIDNAP   ), -- Taken Alive				↓Scattered-Leaves		↑Scattered-Leaves
-	GetString(DAS_CRAG_HITMAN   ), -- The Truer Fangs			↓Safa al-Satakalaam		↑Safa al-Satakalaam
-	GetString(DAS_CRAG_DUNGEON  ), -- Uncaged					↓Mederic Vyger			↑Mederic Vyger
+	DAS.Q(DAS_CRAG_NIRNCRUX ), -- The Blood of Nirn			↓Nendirume				↑Nendirume
+	DAS.Q(DAS_CRAG_WORLDTRIP), -- The Gray Passage			↓The Gray Passage		↑The Gray Menhir
+	DAS.Q(DAS_CRAG_SCALES   ), -- Iron and Scales			↓Lashburr Tooth-Breaker	↑Lashburr Tooth-Breaker
+	DAS.Q(DAS_CRAG_NECRO    ), -- Souls of the Betrayed		↓Crusader Dalamar		↑Crusader Dalamar
+	DAS.Q(DAS_CRAG_KIDNAP   ), -- Taken Alive				↓Scattered-Leaves		↑Scattered-Leaves
+	DAS.Q(DAS_CRAG_HITMAN   ), -- The Truer Fangs			↓Safa al-Satakalaam		↑Safa al-Satakalaam
+	DAS.Q(DAS_CRAG_DUNGEON  ), -- Uncaged					↓Mederic Vyger			↑Mederic Vyger
 }
 DAS.makeBingoTable(zoneId, {
 	-- lower Craglorn

@@ -82,7 +82,7 @@ function DAS.CreateLabelTooltip(control)
 	end
 	DailyAutoShare_Tooltip:AddLine(tooltipText)
 	if not control.dataIsSubList then
-		local prequestText = getPrequestTooltipData(questName)
+		local prequestText = getPrequestTooltipData(control.dataQuestName)
 		if prequestText then
 			DailyAutoShare_Tooltip:AddLine(prequestText)
 		end

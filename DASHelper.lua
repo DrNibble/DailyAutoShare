@@ -25,10 +25,12 @@ local function refreshQuestLogs(forceOverride)
 	DAS.QuestNameTable		= {}
 	for i=1, 25 do
 		if IsValidQuestIndex(i) then
-			local journalQuestName, _, _, _, _, _, tracked = GetJournalQuestInfo(i)
-			journalQuestName = zo_strformat(journalQuestName)
-			DAS.QuestIndexTable[i] = journalQuestName
-			DAS.QuestNameTable[journalQuestName] = i
+			-- identify the quest by its id, never by its (translated) name
+			local questKey = DAS.ResolveQuestId(GetJournalQuestId(i))
+			if questKey and questKey ~= 0 then
+				DAS.QuestIndexTable[i] = questKey
+				DAS.QuestNameTable[questKey] = i -- despite the name, the key is the quest id
+			end
 		end
 	end
     DAS.RefreshFullBingoString()

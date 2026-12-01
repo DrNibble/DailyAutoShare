@@ -191,7 +191,7 @@ function DAS.SetSubLabels(questTable)
 		label.dataBingoString 	= bingoString
 		label.dataBingoIndex 	  = bingoIndex
 		label.dataQuestName		  = questName
-		label.dataTitle         = questName
+		label.dataTitle         = DAS.GetQuestName(questName) -- keys are quest ids, titles are display names
 		label.dataQuestState    = DAS.GetQuestStatus(questName)
 		label:SetHidden(false)
 		if label.dataQuestState == DAS_STATUS_ACTIVE then
@@ -236,10 +236,10 @@ function DAS.setLabels(zoneQuests, zoneId)
 					end
 					label.dataQuestName, status		= setLabelTable(questNameOrTable)
 					label.dataQuestState			= status or DAS_STATUS_OPEN
-					label.dataTitle					= makeSubLabelTitle(label.dataQuestList[1], zoneId, label.dataQuestList._key or index) or questName
+					label.dataTitle					= makeSubLabelTitle(DAS.GetQuestName(label.dataQuestList[1]), zoneId, label.dataQuestList._key or index) or DAS.GetQuestName(questName)
 				else
 					label.dataQuestList		= nil
-					label.dataTitle			= questNameOrTable
+					label.dataTitle			= DAS.GetQuestName(questNameOrTable)
 					label.dataQuestName		= questNameOrTable
 					label.dataQuestState	= DAS.GetQuestStatus(label.dataQuestName)
 				end

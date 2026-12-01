@@ -11,29 +11,29 @@ DAS.subzones[993] = zoneId -- Mnemonic Planisphere
 
 DAS.shareables[zoneId] = {
 	-- boss dailies
-	GetString(DAS_CLOCK_IMP),
-	GetString(DAS_CLOCK_FOE),
+	DAS.Q(DAS_CLOCK_IMP),
+	DAS.Q(DAS_CLOCK_FOE),
 	-- slag town dailies
-	GetString(DAS_CLOCK_CRAFT_CLOTH),
-	GetString(DAS_CLOCK_CRAFT_WATER),
-	GetString(DAS_CLOCK_CRAFT_RUNE),
-	GetString(DAS_CLOCK_CRAFT_SMITH),
-	GetString(DAS_CLOCK_CRAFT_ALCH),
-	GetString(DAS_CLOCK_CRAFT_WOOD),
+	DAS.Q(DAS_CLOCK_CRAFT_CLOTH),
+	DAS.Q(DAS_CLOCK_CRAFT_WATER),
+	DAS.Q(DAS_CLOCK_CRAFT_RUNE),
+	DAS.Q(DAS_CLOCK_CRAFT_SMITH),
+	DAS.Q(DAS_CLOCK_CRAFT_ALCH),
+	DAS.Q(DAS_CLOCK_CRAFT_WOOD),
 	-- delve dailies
-	GetString(DAS_CLOCK_DELVE_FILT),
-	GetString(DAS_CLOCK_DELVE_FANS),
-	GetString(DAS_CLOCK_DELVE_COMM),
-	GetString(DAS_CLOCK_DELVE_MALF),
-	GetString(DAS_CLOCK_DELVE_MISP),
-	GetString(DAS_CLOCK_DELVE_AGAI),
+	DAS.Q(DAS_CLOCK_DELVE_FILT),
+	DAS.Q(DAS_CLOCK_DELVE_FANS),
+	DAS.Q(DAS_CLOCK_DELVE_COMM),
+	DAS.Q(DAS_CLOCK_DELVE_MALF),
+	DAS.Q(DAS_CLOCK_DELVE_MISP),
+	DAS.Q(DAS_CLOCK_DELVE_AGAI),
 	-- crow dailies
-	GetString(DAS_CLOCK_CROW_GLIT),
-	GetString(DAS_CLOCK_CROW_TRIB),
-	GetString(DAS_CLOCK_CROW_NIBB),
-	GetString(DAS_CLOCK_CROW_MORS),
-	GetString(DAS_CLOCK_CROW_RESP),
-	GetString(DAS_CLOCK_CROW_LEIS),
+	DAS.Q(DAS_CLOCK_CROW_GLIT),
+	DAS.Q(DAS_CLOCK_CROW_TRIB),
+	DAS.Q(DAS_CLOCK_CROW_NIBB),
+	DAS.Q(DAS_CLOCK_CROW_MORS),
+	DAS.Q(DAS_CLOCK_CROW_RESP),
+	DAS.Q(DAS_CLOCK_CROW_LEIS),
 }
 DAS.makeBingoTable(zoneId, {
 	-- boss dailies
@@ -64,32 +64,32 @@ DAS.makeBingoTable(zoneId, {
 
 DAS.QuestLists[zoneId] = {
 	["boss"] = {
-		[GetString(DAS_CLOCK_IMP)] = true,
-		[GetString(DAS_CLOCK_FOE)] = true,
+		[DAS.Q(DAS_CLOCK_IMP)] = true,
+		[DAS.Q(DAS_CLOCK_FOE)] = true,
 	},
 	["craft"] = {
-		[GetString(DAS_CLOCK_CRAFT_CLOTH)] = true,
-		[GetString(DAS_CLOCK_CRAFT_WATER)] = true,
-		[GetString(DAS_CLOCK_CRAFT_RUNE )] = true,
-		[GetString(DAS_CLOCK_CRAFT_SMITH)] = true,
-		[GetString(DAS_CLOCK_CRAFT_ALCH )] = true,
-		[GetString(DAS_CLOCK_CRAFT_WOOD )] = true,
+		[DAS.Q(DAS_CLOCK_CRAFT_CLOTH)] = true,
+		[DAS.Q(DAS_CLOCK_CRAFT_WATER)] = true,
+		[DAS.Q(DAS_CLOCK_CRAFT_RUNE )] = true,
+		[DAS.Q(DAS_CLOCK_CRAFT_SMITH)] = true,
+		[DAS.Q(DAS_CLOCK_CRAFT_ALCH )] = true,
+		[DAS.Q(DAS_CLOCK_CRAFT_WOOD )] = true,
 	},
 	["crow"] = {
-		[GetString(DAS_CLOCK_CROW_GLIT)] = true,
-		[GetString(DAS_CLOCK_CROW_TRIB)] = true,
-		[GetString(DAS_CLOCK_CROW_NIBB)] = true,
-		[GetString(DAS_CLOCK_CROW_MORS)] = true,
-		[GetString(DAS_CLOCK_CROW_RESP)] = true,
-		[GetString(DAS_CLOCK_CROW_LEIS)] = true,
+		[DAS.Q(DAS_CLOCK_CROW_GLIT)] = true,
+		[DAS.Q(DAS_CLOCK_CROW_TRIB)] = true,
+		[DAS.Q(DAS_CLOCK_CROW_NIBB)] = true,
+		[DAS.Q(DAS_CLOCK_CROW_MORS)] = true,
+		[DAS.Q(DAS_CLOCK_CROW_RESP)] = true,
+		[DAS.Q(DAS_CLOCK_CROW_LEIS)] = true,
 	},
 	["delve"] = {
-		[GetString(DAS_CLOCK_DELVE_FILT)] = true,
-		[GetString(DAS_CLOCK_DELVE_FANS)] = true,
-		[GetString(DAS_CLOCK_DELVE_COMM)] = true,
-		[GetString(DAS_CLOCK_DELVE_MALF)] = true,
-		[GetString(DAS_CLOCK_DELVE_MISP)] = true,
-		[GetString(DAS_CLOCK_DELVE_AGAI)] = true,
+		[DAS.Q(DAS_CLOCK_DELVE_FILT)] = true,
+		[DAS.Q(DAS_CLOCK_DELVE_FANS)] = true,
+		[DAS.Q(DAS_CLOCK_DELVE_COMM)] = true,
+		[DAS.Q(DAS_CLOCK_DELVE_MALF)] = true,
+		[DAS.Q(DAS_CLOCK_DELVE_MISP)] = true,
+		[DAS.Q(DAS_CLOCK_DELVE_AGAI)] = true,
 	},
 }
 
@@ -144,30 +144,30 @@ local prequestName
 
 -- The Halls of Regulation dailies prerequisite
 prequestName = GetQuestName(6058) -- The Halls of Regulation
-DAS.prequests[GetString(DAS_CLOCK_DELVE_FANS)] = {
+DAS.prequests[DAS.Q(DAS_CLOCK_DELVE_FANS)] = {
 	prequestName = prequestName,
 	prequestId   = 6058,
 }
-DAS.prequests[GetString(DAS_CLOCK_DELVE_FILT)] = {
+DAS.prequests[DAS.Q(DAS_CLOCK_DELVE_FILT)] = {
 	prequestName = prequestName,
 	prequestId   = 6058,
 }
-DAS.prequests[GetString(DAS_CLOCK_DELVE_COMM)] = {
+DAS.prequests[DAS.Q(DAS_CLOCK_DELVE_COMM)] = {
 	prequestName = prequestName,
 	prequestId   = 6058,
 }
 
 -- The Shadow Cleft dailies prerequisite
 prequestName = GetQuestName(6049) -- The Shadow Cleft
-DAS.prequests[GetString(DAS_CLOCK_DELVE_MISP)] = {
+DAS.prequests[DAS.Q(DAS_CLOCK_DELVE_MISP)] = {
 	prequestName = prequestName,
 	prequestId   = 6049,
 }
-DAS.prequests[GetString(DAS_CLOCK_DELVE_AGAI)] = {
+DAS.prequests[DAS.Q(DAS_CLOCK_DELVE_AGAI)] = {
 	prequestName = prequestName,
 	prequestId   = 6049,
 }
-DAS.prequests[GetString(DAS_CLOCK_DELVE_MALF)] = {
+DAS.prequests[DAS.Q(DAS_CLOCK_DELVE_MALF)] = {
 	prequestName = prequestName,
 	prequestId   = 6049,
 }

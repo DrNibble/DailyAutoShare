@@ -1,5 +1,14 @@
 # DailyAutoShare ChangeLog
 
+## 4.6.0 - language independent quests
+- Quests are now identified by their ESO quest id instead of their translated name. The quest list, completion log, bingo codes and quest tracking no longer depend on the client language
+- Quest names are displayed with the game's own quest name (falls back to the locale files)
+- The completion log of older versions (keyed by translated names) is converted automatically
+- Added quest discovery: quests that are shared with you or picked up in an active zone and are not yet registered are saved to `DAS_Globals.discoveredQuests` with their quest id. `/dasquests` prints them in a format that can be pasted into `questData/00_QuestIds.lua`, `/dasquests_clear` empties the list. Unknown quests are never accepted automatically
+- New `DasQuestRegistry.lua` and `questData/00_QuestIds.lua`; zone files use `DAS.Q(NAME_STRING_ID)` instead of `GetString(NAME_STRING_ID)`
+- Added offline tests in `tests/` (Lua 5.1 via lupa)
+- Known limitation: NPC names used for auto accept/turn-in are still matched by their translated name
+
 ## 4.5.0 - released 2023-06-26, @mychaelo
 - Added Telvanni Peninsula (& Apocrypha) daily quests (#86, @mychaelo)
 - Made the daily reset dynamic, support multiple reset times (#85, @mychaelo)

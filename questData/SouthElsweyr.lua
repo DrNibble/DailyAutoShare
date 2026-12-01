@@ -7,28 +7,28 @@ DAS.subzones[1146] = zoneId -- Tideholm
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies : NPC = Bruccius Baenius
-	GetString(DAS_SE_RICE  ), -- A Rogue and His Rice
-	GetString(DAS_SE_PARIAH), -- Goutfang Pariah
-	GetString(DAS_SE_HEAL  ), -- Helping the Healers
-	GetString(DAS_SE_DUST  ), -- Dust Smote
-	GetString(DAS_SE_FLETCH), -- Fletching Fetching
-	GetString(DAS_SE_SCHOL ), -- Scholarly Observations
+	DAS.Q(DAS_SE_RICE  ), -- A Rogue and His Rice
+	DAS.Q(DAS_SE_PARIAH), -- Goutfang Pariah
+	DAS.Q(DAS_SE_HEAL  ), -- Helping the Healers
+	DAS.Q(DAS_SE_DUST  ), -- Dust Smote
+	DAS.Q(DAS_SE_FLETCH), -- Fletching Fetching
+	DAS.Q(DAS_SE_SCHOL ), -- Scholarly Observations
 	-- Delve dailies : NPC = Guybert Flaubert
-	GetString(DAS_SE_CANDLE), -- Solace By Candlelight
-	GetString(DAS_SE_SWORD ), -- Sourcing the Ensorcelled
-	GetString(DAS_SE_LILY  ), -- Lilies for Remembrance
-	GetString(DAS_SE_BLOOD ), -- An Answer in Blood
-	GetString(DAS_SE_TOMES ), -- Tomes of the Tsaesci
-	GetString(DAS_SE_MUSH  ), -- Moonlit Mushrooms
+	DAS.Q(DAS_SE_CANDLE), -- Solace By Candlelight
+	DAS.Q(DAS_SE_SWORD ), -- Sourcing the Ensorcelled
+	DAS.Q(DAS_SE_LILY  ), -- Lilies for Remembrance
+	DAS.Q(DAS_SE_BLOOD ), -- An Answer in Blood
+	DAS.Q(DAS_SE_TOMES ), -- Tomes of the Tsaesci
+	DAS.Q(DAS_SE_MUSH  ), -- Moonlit Mushrooms
 	-- Dragon Hunt dailies : NPC = Chizbari the Chipper
-	GetString(DAS_SE_DRAGON2), -- The Dragonguard's Quarry
+	DAS.Q(DAS_SE_DRAGON2), -- The Dragonguard's Quarry
 	-- Dragonguard dailies : NPC = Dirge Truptor
-	GetString(DAS_SE_FILE ), -- File Under D
-	GetString(DAS_SE_BONES), -- Sticks and Bones
-	GetString(DAS_SE_AWAK ), -- Rude Awakening
-	GetString(DAS_SE_TUSK ), -- Taking Them to Tusk
-	GetString(DAS_SE_GARD ), -- Digging Up the Garden
-	GetString(DAS_SE_GRAVE), -- A Lonely Grave
+	DAS.Q(DAS_SE_FILE ), -- File Under D
+	DAS.Q(DAS_SE_BONES), -- Sticks and Bones
+	DAS.Q(DAS_SE_AWAK ), -- Rude Awakening
+	DAS.Q(DAS_SE_TUSK ), -- Taking Them to Tusk
+	DAS.Q(DAS_SE_GARD ), -- Digging Up the Garden
+	DAS.Q(DAS_SE_GRAVE), -- A Lonely Grave
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies : NPC = Bruccius Baenius
@@ -58,28 +58,28 @@ DAS.makeBingoTable(zoneId, {
 
 DAS.QuestLists[zoneId] = {
 	["boss"] = {
-		[GetString(DAS_SE_RICE	)] = true,
-		[GetString(DAS_SE_PARIAH)] = true,
-		[GetString(DAS_SE_HEAL	)] = true,
-		[GetString(DAS_SE_DUST	)] = true,
-		[GetString(DAS_SE_FLETCH)] = true,
-		[GetString(DAS_SE_SCHOL	)] = true,
+		[DAS.Q(DAS_SE_RICE	)] = true,
+		[DAS.Q(DAS_SE_PARIAH)] = true,
+		[DAS.Q(DAS_SE_HEAL	)] = true,
+		[DAS.Q(DAS_SE_DUST	)] = true,
+		[DAS.Q(DAS_SE_FLETCH)] = true,
+		[DAS.Q(DAS_SE_SCHOL	)] = true,
 	},
 	["delve"] = {
-		[GetString(DAS_SE_CANDLE)] = true,
-		[GetString(DAS_SE_SWORD	)] = true,
-		[GetString(DAS_SE_LILY	)] = true,
-		[GetString(DAS_SE_BLOOD	)] = true,
-		[GetString(DAS_SE_TOMES	)] = true,
-		[GetString(DAS_SE_MUSH	)] = true,
+		[DAS.Q(DAS_SE_CANDLE)] = true,
+		[DAS.Q(DAS_SE_SWORD	)] = true,
+		[DAS.Q(DAS_SE_LILY	)] = true,
+		[DAS.Q(DAS_SE_BLOOD	)] = true,
+		[DAS.Q(DAS_SE_TOMES	)] = true,
+		[DAS.Q(DAS_SE_MUSH	)] = true,
 	},
 	["newmoon"] = {
-		[GetString(DAS_SE_FILE	)] = true,
-		[GetString(DAS_SE_BONES	)] = true,
-		[GetString(DAS_SE_AWAK	)] = true,
-		[GetString(DAS_SE_TUSK	)] = true,
-		[GetString(DAS_SE_GARD	)] = true,
-		[GetString(DAS_SE_GRAVE	)] = true,
+		[DAS.Q(DAS_SE_FILE	)] = true,
+		[DAS.Q(DAS_SE_BONES	)] = true,
+		[DAS.Q(DAS_SE_AWAK	)] = true,
+		[DAS.Q(DAS_SE_TUSK	)] = true,
+		[DAS.Q(DAS_SE_GARD	)] = true,
+		[DAS.Q(DAS_SE_GRAVE	)] = true,
 	},
 }
 
@@ -130,31 +130,31 @@ local prequestName, prequestId
 -- Tideholm dailies prerequisite
 prequestId = 6409
 prequestName = GetQuestName(prequestId) -- Reformation
-DAS.prequests[GetString(DAS_SE_DRAGON2)] = {
+DAS.prequests[DAS.Q(DAS_SE_DRAGON2)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_SE_FILE)] = {
+DAS.prequests[DAS.Q(DAS_SE_FILE)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_SE_BONES)] = {
+DAS.prequests[DAS.Q(DAS_SE_BONES)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_SE_AWAK)] = {
+DAS.prequests[DAS.Q(DAS_SE_AWAK)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_SE_TUSK)] = {
+DAS.prequests[DAS.Q(DAS_SE_TUSK)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_SE_GARD)] = {
+DAS.prequests[DAS.Q(DAS_SE_GARD)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_SE_GRAVE)] = {
+DAS.prequests[DAS.Q(DAS_SE_GRAVE)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }

@@ -10,21 +10,21 @@ DAS.subzones[1170] = zoneId -- Shadowgreen
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies : NPC = Hidaver
-	GetString(DAS_GOTHS_LOSTA), -- Lost Along the Shore
-	GetString(DAS_GOTHS_MOONL), -- Moonlight Kidnapping
-	GetString(DAS_GOTHS_CIRCL), -- Circle of Cheaters
-	GetString(DAS_GOTHS_MOTHE), -- Mother of Shadows
-	GetString(DAS_GOTHS_FEAST), -- Feasting in the Dark
-	GetString(DAS_GOTHS_PROBL), -- Problem Growth
+	DAS.Q(DAS_GOTHS_LOSTA), -- Lost Along the Shore
+	DAS.Q(DAS_GOTHS_MOONL), -- Moonlight Kidnapping
+	DAS.Q(DAS_GOTHS_CIRCL), -- Circle of Cheaters
+	DAS.Q(DAS_GOTHS_MOTHE), -- Mother of Shadows
+	DAS.Q(DAS_GOTHS_FEAST), -- Feasting in the Dark
+	DAS.Q(DAS_GOTHS_PROBL), -- Problem Growth
 	-- Delve dailies : NPC = Tinzen
-	GetString(DAS_GOTHS_STREN), -- The Strength of Giants
-	GetString(DAS_GOTHS_TRAIL), -- A Trail Gone Cold
-	GetString(DAS_GOTHS_PRESE), -- The Preservation of Life
-	GetString(DAS_GOTHS_PRECI), -- Precious Bark
-	GetString(DAS_GOTHS_DWEME), -- Dwemer Disassembly
-	GetString(DAS_GOTHS_SPIRI), -- Spiritual Release
+	DAS.Q(DAS_GOTHS_STREN), -- The Strength of Giants
+	DAS.Q(DAS_GOTHS_TRAIL), -- A Trail Gone Cold
+	DAS.Q(DAS_GOTHS_PRESE), -- The Preservation of Life
+	DAS.Q(DAS_GOTHS_PRECI), -- Precious Bark
+	DAS.Q(DAS_GOTHS_DWEME), -- Dwemer Disassembly
+	DAS.Q(DAS_GOTHS_SPIRI), -- Spiritual Release
 	-- Harrowstorm dailies : NPC = Swordthane Jylta
-	GetString(DAS_GOTHS_STORM), -- Halt the Harrowstorms
+	DAS.Q(DAS_GOTHS_STORM), -- Halt the Harrowstorms
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies : NPC = Hidaver

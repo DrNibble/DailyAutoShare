@@ -5,11 +5,11 @@ DAS.subzones[825] = zoneId -- Garlas Agea
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies
-	GetString(DAS_DB_MINO),
-	GetString(DAS_DB_ARENA),
+	DAS.Q(DAS_DB_MINO),
+	DAS.Q(DAS_DB_ARENA),
 	-- Delve dailies
-	GetString(DAS_DB_GOOD),
-	GetString(DAS_DB_EVIL),
+	DAS.Q(DAS_DB_GOOD),
+	DAS.Q(DAS_DB_EVIL),
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies

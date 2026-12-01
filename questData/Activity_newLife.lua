@@ -15,38 +15,38 @@ DAS.subLists[NL] = {
 
 DAS.shareables[zoneId]     = DAS.shareables[zoneId] or {}
 DAS.shareables[zoneId][NL] = {
-	GetString(DAS_NL_STORMHAVEN),
-	GetString(DAS_NL_STONEFALLS),
-	GetString(DAS_NL_ALIKR),
-	GetString(DAS_NL_SHADOWFEN),
-	GetString(DAS_NL_GRAHTWOOD),
-	GetString(DAS_NL_REAPERSMARCH),
-	GetString(DAS_NL_BETNIKH),
-	GetString(DAS_NL_AURIDON),
-	GetString(DAS_NL_EASTMARCH)
+	DAS.Q(DAS_NL_STORMHAVEN),
+	DAS.Q(DAS_NL_STONEFALLS),
+	DAS.Q(DAS_NL_ALIKR),
+	DAS.Q(DAS_NL_SHADOWFEN),
+	DAS.Q(DAS_NL_GRAHTWOOD),
+	DAS.Q(DAS_NL_REAPERSMARCH),
+	DAS.Q(DAS_NL_BETNIKH),
+	DAS.Q(DAS_NL_AURIDON),
+	DAS.Q(DAS_NL_EASTMARCH)
 }
 --[[
 DAS.QuestLists[zoneId] = DAS.QuestLists[zoneId] or {}
 DAS.QuestLists[zoneId][NL] = {
-	[GetString(DAS_NL_STORMHAVEN)]    = true,
-	[GetString(DAS_NL_STONEFALLS)]    = true,
-	[GetString(DAS_NL_ALIKR)]         = true,
-	[GetString(DAS_NL_SHADOWFEN)]     = true,
-	[GetString(DAS_NL_GRAHTWOOD)]     = true,
-	[GetString(DAS_NL_REAPERSMARCH)]  = true,
-	[GetString(DAS_NL_BETNIKH)]       = true,
-	[GetString(DAS_NL_AURIDON)]       = true,
-	[GetString(DAS_NL_EASTMARCH)]     = true,
+	[DAS.Q(DAS_NL_STORMHAVEN)]    = true,
+	[DAS.Q(DAS_NL_STONEFALLS)]    = true,
+	[DAS.Q(DAS_NL_ALIKR)]         = true,
+	[DAS.Q(DAS_NL_SHADOWFEN)]     = true,
+	[DAS.Q(DAS_NL_GRAHTWOOD)]     = true,
+	[DAS.Q(DAS_NL_REAPERSMARCH)]  = true,
+	[DAS.Q(DAS_NL_BETNIKH)]       = true,
+	[DAS.Q(DAS_NL_AURIDON)]       = true,
+	[DAS.Q(DAS_NL_EASTMARCH)]     = true,
 }
 ]]--
-DAS.makeNestedZoneTable(19 , NL, GetString(DAS_NL_STORMHAVEN))   -- Stormhaven
-DAS.makeNestedZoneTable(41 , NL, GetString(DAS_NL_STONEFALLS))   -- Stonefalls
-DAS.makeNestedZoneTable(117, NL, GetString(DAS_NL_SHADOWFEN))    -- Shadowfen
-DAS.makeNestedZoneTable(104, NL, GetString(DAS_NL_ALIKR))        -- Alik'r
-DAS.makeNestedZoneTable(383, NL, GetString(DAS_NL_GRAHTWOOD))    -- Grahtwood
-DAS.makeNestedZoneTable(382, NL, GetString(DAS_NL_REAPERSMARCH)) -- Reaper's March
-DAS.makeNestedZoneTable(535, NL, GetString(DAS_NL_BETNIKH))      -- Betnikh
-DAS.makeNestedZoneTable(381, NL, GetString(DAS_NL_AURIDON))      -- Auridon
+DAS.makeNestedZoneTable(19 , NL, DAS.Q(DAS_NL_STORMHAVEN))   -- Stormhaven
+DAS.makeNestedZoneTable(41 , NL, DAS.Q(DAS_NL_STONEFALLS))   -- Stonefalls
+DAS.makeNestedZoneTable(117, NL, DAS.Q(DAS_NL_SHADOWFEN))    -- Shadowfen
+DAS.makeNestedZoneTable(104, NL, DAS.Q(DAS_NL_ALIKR))        -- Alik'r
+DAS.makeNestedZoneTable(383, NL, DAS.Q(DAS_NL_GRAHTWOOD))    -- Grahtwood
+DAS.makeNestedZoneTable(382, NL, DAS.Q(DAS_NL_REAPERSMARCH)) -- Reaper's March
+DAS.makeNestedZoneTable(535, NL, DAS.Q(DAS_NL_BETNIKH))      -- Betnikh
+DAS.makeNestedZoneTable(381, NL, DAS.Q(DAS_NL_AURIDON))      -- Auridon
 
 DAS.questStarter[zoneId] = {
 	[GetString(DAS_QUEST_NL_BREDA)]  = true,

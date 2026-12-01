@@ -9,21 +9,21 @@ DAS.subzones[1336] = zoneId -- Coral Cliffs
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies, NPC = Parisse Plouff
-	GetString(DAS_IBIZA_AVARI), -- 6803 Avarice of the Eldertide, Amenos Basin / Eldertide Theurges (Rosara & Skerard)
-	GetString(DAS_IBIZA_SABLE), -- 6807 The Sable Knight, Y'ffre's Cauldron / Sable Knight
-	GetString(DAS_IBIZA_WILDH), -- 6808 Wildhorn's Wrath, Faun Falls / Glemyos Wildhorn
-	GetString(DAS_IBIZA_SERPE), -- 6816 The Serpent Caller, Serpent Bog / Serpent Caller Vinsha
-	GetString(DAS_IBIZA_ASCEN), -- 6821 Ascendant Shadows, Dark Stone Hollow / Ascendant Executioner & Harrower
-	GetString(DAS_IBIZA_SPECI), -- 6822 A Special Reagent, Mornard Falls / Hadolid Matron
+	DAS.Q(DAS_IBIZA_AVARI), -- 6803 Avarice of the Eldertide, Amenos Basin / Eldertide Theurges (Rosara & Skerard)
+	DAS.Q(DAS_IBIZA_SABLE), -- 6807 The Sable Knight, Y'ffre's Cauldron / Sable Knight
+	DAS.Q(DAS_IBIZA_WILDH), -- 6808 Wildhorn's Wrath, Faun Falls / Glemyos Wildhorn
+	DAS.Q(DAS_IBIZA_SERPE), -- 6816 The Serpent Caller, Serpent Bog / Serpent Caller Vinsha
+	DAS.Q(DAS_IBIZA_ASCEN), -- 6821 Ascendant Shadows, Dark Stone Hollow / Ascendant Executioner & Harrower
+	DAS.Q(DAS_IBIZA_SPECI), -- 6822 A Special Reagent, Mornard Falls / Hadolid Matron
 	-- Exploration dailies, NPC = Wayllod
-	GetString(DAS_IBIZA_ARCAN), -- 6809 Arcane Research, The Firepot
-	GetString(DAS_IBIZA_FINAL), -- 6805 A Final Peace, Death's Valor Keep
-	GetString(DAS_IBIZA_SEEKA), -- 6815 Seek and Destroy, Breakwater Cave
-	GetString(DAS_IBIZA_PRISO), -- 6818 Prison Problems, Whalefall
-	GetString(DAS_IBIZA_PIRAT), -- 6825 Pirate Problems, Shipwreck Shoals
-	GetString(DAS_IBIZA_DRUID), -- 6826 Druidic Research, Coral Cliffs
+	DAS.Q(DAS_IBIZA_ARCAN), -- 6809 Arcane Research, The Firepot
+	DAS.Q(DAS_IBIZA_FINAL), -- 6805 A Final Peace, Death's Valor Keep
+	DAS.Q(DAS_IBIZA_SEEKA), -- 6815 Seek and Destroy, Breakwater Cave
+	DAS.Q(DAS_IBIZA_PRISO), -- 6818 Prison Problems, Whalefall
+	DAS.Q(DAS_IBIZA_PIRAT), -- 6825 Pirate Problems, Shipwreck Shoals
+	DAS.Q(DAS_IBIZA_DRUID), -- 6826 Druidic Research, Coral Cliffs
 	-- Volcanic Vent dailies : NPC = Druid Peeska
-	GetString(DAS_IBIZA_VENTS), -- 6812/6813 Venting the Threat
+	DAS.Q(DAS_IBIZA_VENTS), -- 6812/6813 Venting the Threat
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies, NPC = Parisse Plouff

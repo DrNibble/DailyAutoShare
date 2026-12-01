@@ -9,19 +9,19 @@ DAS.subzones[1258] = zoneId -- Vunalk
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies : NPC = Brita Silanus
-	GetString(DAS_BLACKWD_TOAD   ), -- Goblin Research
-	GetString(DAS_BLACKWD_RITUAL ), -- Rites of the Sul-Xan
-	GetString(DAS_BLACKWD_EXCAV  ), -- Legend of the Man-Bull
-	GetString(DAS_BLACKWD_XANMEER), -- Call of the Ruinach
-	GetString(DAS_BLACKWD_LAGOON ), -- The Trophy-Taker
-	GetString(DAS_BLACKWD_FROG   ), -- A Reign of Frogs
+	DAS.Q(DAS_BLACKWD_TOAD   ), -- Goblin Research
+	DAS.Q(DAS_BLACKWD_RITUAL ), -- Rites of the Sul-Xan
+	DAS.Q(DAS_BLACKWD_EXCAV  ), -- Legend of the Man-Bull
+	DAS.Q(DAS_BLACKWD_XANMEER), -- Call of the Ruinach
+	DAS.Q(DAS_BLACKWD_LAGOON ), -- The Trophy-Taker
+	DAS.Q(DAS_BLACKWD_FROG   ), -- A Reign of Frogs
 	-- Delve dailies : NPC = Deetum-Jas
-	GetString(DAS_BLACKWD_BLOODRUN), -- Shadow Tactics
-	GetString(DAS_BLACKWD_BEAUTY  ), -- Beauty Amid Danger
-	GetString(DAS_BLACKWD_BLESS   ), -- A Proper Blessing
-	GetString(DAS_BLACKWD_INSECT  ), -- Insect Savior
-	GetString(DAS_BLACKWD_CHAIN   ), -- Breaking the Chain
-	GetString(DAS_BLACKWD_CONFLICT), -- Conflict of Interest
+	DAS.Q(DAS_BLACKWD_BLOODRUN), -- Shadow Tactics
+	DAS.Q(DAS_BLACKWD_BEAUTY  ), -- Beauty Amid Danger
+	DAS.Q(DAS_BLACKWD_BLESS   ), -- A Proper Blessing
+	DAS.Q(DAS_BLACKWD_INSECT  ), -- Insect Savior
+	DAS.Q(DAS_BLACKWD_CHAIN   ), -- Breaking the Chain
+	DAS.Q(DAS_BLACKWD_CONFLICT), -- Conflict of Interest
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies : NPC = Brita Silanus

@@ -7,21 +7,21 @@ DAS.subzones[1447] = zoneId -- Fort Colovia
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies, NPC = Lieutenant Agrance
-	GetString(DAS_WWEALD_SPINN), -- 7109 Spinning Out, Grove of the Chimera / Spinner Urthrendir
-	GetString(DAS_WWEALD_FATEE), -- 7116 Fate-Eater, Broken Path Cave / Stri the Fate-Eater
-	GetString(DAS_WWEALD_TRAIN), -- 7117 Training Camp, Centurion's Rose / Fang & Talon
-	GetString(DAS_WWEALD_BALEF), -- 7118 Baleful Bluffs, Fortune's Bluff / Hessedaz the Baleful
-	GetString(DAS_WWEALD_RECOL), -- 7119 Recollection Rendezvous, Frontier's Cradle / Recollection Leaders
-	GetString(DAS_WWEALD_HAZAR), -- 7120 Hazardous Waters, Lake Olo / Oakenclaw
+	DAS.Q(DAS_WWEALD_SPINN), -- 7109 Spinning Out, Grove of the Chimera / Spinner Urthrendir
+	DAS.Q(DAS_WWEALD_FATEE), -- 7116 Fate-Eater, Broken Path Cave / Stri the Fate-Eater
+	DAS.Q(DAS_WWEALD_TRAIN), -- 7117 Training Camp, Centurion's Rose / Fang & Talon
+	DAS.Q(DAS_WWEALD_BALEF), -- 7118 Baleful Bluffs, Fortune's Bluff / Hessedaz the Baleful
+	DAS.Q(DAS_WWEALD_RECOL), -- 7119 Recollection Rendezvous, Frontier's Cradle / Recollection Leaders
+	DAS.Q(DAS_WWEALD_HAZAR), -- 7120 Hazardous Waters, Lake Olo / Oakenclaw
 	-- Exploration dailies, NPC = Commandant Salerius
-	GetString(DAS_WWEALD_VENOM), -- 7108 Venom Hunt, Legion's Rest
-	GetString(DAS_WWEALD_LOANR), -- 7111 Loan Recall, Haldain Lumber Camp
-	GetString(DAS_WWEALD_TRINK), -- 7112 Trinkets from the Reach, Varen's Watch
-	GetString(DAS_WWEALD_CALAM), -- 7113 A Calamitous Error, Fort Colovia
-	GetString(DAS_WWEALD_STUDY), -- 7114 A Study in Tharriker, Fyrelight Cave
-	GetString(DAS_WWEALD_RUINO), -- 7115 Ruinous Evaluation, Nonungalo
+	DAS.Q(DAS_WWEALD_VENOM), -- 7108 Venom Hunt, Legion's Rest
+	DAS.Q(DAS_WWEALD_LOANR), -- 7111 Loan Recall, Haldain Lumber Camp
+	DAS.Q(DAS_WWEALD_TRINK), -- 7112 Trinkets from the Reach, Varen's Watch
+	DAS.Q(DAS_WWEALD_CALAM), -- 7113 A Calamitous Error, Fort Colovia
+	DAS.Q(DAS_WWEALD_STUDY), -- 7114 A Study in Tharriker, Fyrelight Cave
+	DAS.Q(DAS_WWEALD_RUINO), -- 7115 Ruinous Evaluation, Nonungalo
 	-- Mirrormoor incursion dailies, NPC = Legionary Jaida
-	GetString(DAS_WWEALD_INCUR), -- 7110/7182 Mirrormoor Incursion
+	DAS.Q(DAS_WWEALD_INCUR), -- 7110/7182 Mirrormoor Incursion
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies, NPC = Lieutenant Agrance

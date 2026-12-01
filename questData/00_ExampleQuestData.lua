@@ -1,18 +1,23 @@
 -- If I suddenly drop dead and you want to maintain this AddOn
 -- specify the zone ID as local variable
 local zoneId	= 666
--- have two local tables. The first is for quest names, the second is for the corresponding bingo codes.
+-- Quests are identified by their ESO quest id (a number), never by their translated name.
+-- 1. Register every quest once in questData/00_QuestIds.lua:
+--      DAS.DefineQuest(YOUR_QUEST_NAME_CONSTANT, 1234)        -- English name
+--      DAS.DefineQuest(YOUR_QUEST_NAME_CONSTANT2, 1235, 1240) -- 1240 is a variant id of the same daily
+--    The name constant (locale/<lang>.lua) is only a display fallback, the game's own quest name is preferred.
+--    New ids can be collected in-game with /dasquests (see DasQuestRegistry.lua).
+-- 2. Use DAS.Q(CONSTANT) in the zone files; it returns the quest id.
+-- have two local tables. The first is for quest keys, the second is for the corresponding bingo codes.
 local tbl   = {}
 local tbl2  = {}
 --[[
   set up the tables. Order of quests in the UI depends on the order you add them here.
-  Important: You have to use GetString(YOUR_QUEST_NAME_CONSTANT) here, or localization won't work.
-  Localization strings are defined in ../locale/<lang>.lua
 --]]
-table.insert(tbl, GetString(YOUR_QUEST_NAME_CONSTANT))
+table.insert(tbl, DAS.Q(YOUR_QUEST_NAME_CONSTANT))
 table.insert(tbl2, {[1] = "bingo", [2] = "das", [3] = "DailyAutoshare", [4] = "example", [5] = "inviteme", [6] = "test"})
--- rinse and repeat, until all your corresponding quest names / bingo strings are in your tables
-table.insert(tbl, GetString(YOUR_QUEST_NAME_CONSTANT2))
+-- rinse and repeat, until all your corresponding quest keys / bingo strings are in your tables
+table.insert(tbl, DAS.Q(YOUR_QUEST_NAME_CONSTANT2))
 table.insert(tbl2, "bingo")
 -- ...
 -- now set the table with the quest names for the zone

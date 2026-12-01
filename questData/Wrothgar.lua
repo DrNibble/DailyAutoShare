@@ -9,19 +9,19 @@ DAS.subzones[697] = zoneId -- Zthenganaz
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies
-	GetString(DAS_W_POACHERS),
-	GetString(DAS_W_EDU),
-	GetString(DAS_W_NYZ),
-	GetString(DAS_W_CORI),
-	GetString(DAS_W_DOLMEN),
-	GetString(DAS_W_OGRE),
+	DAS.Q(DAS_W_POACHERS),
+	DAS.Q(DAS_W_EDU),
+	DAS.Q(DAS_W_NYZ),
+	DAS.Q(DAS_W_CORI),
+	DAS.Q(DAS_W_DOLMEN),
+	DAS.Q(DAS_W_OGRE),
 	-- Delve dailies
-	GetString(DAS_W_HARPIES),
-	GetString(DAS_W_SPIRITS),
-	GetString(DAS_W_DURZOGS),
-	GetString(DAS_W_DWEMER),
-	GetString(DAS_W_WEREWOLVES),
-	GetString(DAS_W_THAT_OTHER),
+	DAS.Q(DAS_W_HARPIES),
+	DAS.Q(DAS_W_SPIRITS),
+	DAS.Q(DAS_W_DURZOGS),
+	DAS.Q(DAS_W_DWEMER),
+	DAS.Q(DAS_W_WEREWOLVES),
+	DAS.Q(DAS_W_THAT_OTHER),
 }
 
 DAS.makeBingoTable(zoneId, {

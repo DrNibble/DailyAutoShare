@@ -16,20 +16,17 @@ local function getEnglishQuestName(localQuestName)
 	return localQuestName
 end
 DAS.GetEnglishQuestName = getEnglishQuestName
+-- Quest keys are ids, so the English name is a direct lookup (no reverse search through the translations)
 local function getEnglishQuestNames(activeQuestNames)
 	activeQuestNames = activeQuestNames or DAS.GetZoneQuests()
-	if DAS.locale == en or not DAS_STRINGS_LOCALE or not DAS.locale then
-    return activeQuestNames
-  end
-  local ret = {}
-	for _, questName in ipairs(activeQuestNames) do
-    for key, value in pairs(DAS_STRINGS_LOCALE[DAS.locale]) do
-      if value == questName then
-        table.insert(ret, DAS_STRINGS_LOCALE.en[key])
-      end
-    end
-  end
-	if ret == {} then return activeQuestNames end
+	local ret = {}
+	for _, questKey in ipairs(activeQuestNames) do
+		if type(questKey) == "number" then
+			table.insert(ret, DAS.GetQuestEnglishName(questKey))
+		elseif type(questKey) == "string" then
+			table.insert(ret, getEnglishQuestName(questKey))
+		end
+	end
 	return ret
 end
 DAS.getEnglishQuestNames = getEnglishQuestNames
@@ -75,7 +72,7 @@ local function whisperify(qsString)
 end
 local function GenerateBingoString(activeQuestNames, customBingoString)
 	activeQuestNames = activeQuestNames or DAS.GetActiveQuestNamesFromGui()
-	activeQuestNames = DAS.getEnglishQuestNames(activeQuestNames)
+	activeQuestNames = DAS.getEnglishQuestNames(activeQuestNames) -- English names for the chat text only
 	local bingoString = customBingoString or (DAS.fullBingoString or empty):gsub(varargAny, empty)
 	if DAS.GetAutoInvite() then
 		local qsString = DAS.GetSettings().questShareString

@@ -42,21 +42,21 @@ DAS.QuestListTitles = {
 }
 
 local zones = {
-	[104] = {["fg"] = GetString(DAS_FG_ALIKR), ["mg"] = GetString(DAS_MG_ALIKR), ["ud"] = GetString(DAS_UD_ALIKR)}, -- Alik'r Desert
-	[381] = {["fg"] = GetString(DAS_FG_AURID), ["mg"] = GetString(DAS_MG_AURID), ["ud"] = GetString(DAS_UD_AURID)}, -- Auridon
-	[92 ] = {["fg"] = GetString(DAS_FG_BANGK), ["mg"] = GetString(DAS_MG_BANGK), ["ud"] = GetString(DAS_UD_BANGK)}, -- Bangkorai
-	[57 ] = {["fg"] = GetString(DAS_FG_DESHA), ["mg"] = GetString(DAS_MG_DESHA), ["ud"] = GetString(DAS_UD_DESHA)}, -- Deshaan
-	[101] = {["fg"] = GetString(DAS_FG_EASTM), ["mg"] = GetString(DAS_MG_EASTM), ["ud"] = GetString(DAS_UD_EASTM)}, -- Eastmarch
-	[3  ] = {["fg"] = GetString(DAS_FG_GLENU), ["mg"] = GetString(DAS_MG_GLENU), ["ud"] = GetString(DAS_UD_GLENU)}, -- Glenumbra
-	[383] = {["fg"] = GetString(DAS_FG_GRAHT), ["mg"] = GetString(DAS_MG_GRAHT), ["ud"] = GetString(DAS_UD_GRAHT)}, -- Grahtwood
-	[108] = {["fg"] = GetString(DAS_FG_GREEN), ["mg"] = GetString(DAS_MG_GREEN), ["ud"] = GetString(DAS_UD_GREEN)}, -- Greenshade
-	[58 ] = {["fg"] = GetString(DAS_FG_MALAB), ["mg"] = GetString(DAS_MG_MALAB), ["ud"] = GetString(DAS_UD_MALAB)}, -- Malabal Tor
-	[382] = {["fg"] = GetString(DAS_FG_REAPE), ["mg"] = GetString(DAS_MG_REAPE), ["ud"] = GetString(DAS_UD_REAPE)}, -- Reaper's March
-	[103] = {["fg"] = GetString(DAS_FG_RIFT),  ["mg"] = GetString(DAS_MG_RIFT),  ["ud"] = GetString(DAS_UD_RIFT)},  -- The Rift
-	[20 ] = {["fg"] = GetString(DAS_FG_RIVEN), ["mg"] = GetString(DAS_MG_RIVEN), ["ud"] = GetString(DAS_UD_RIVEN)}, -- Rivenspire
-	[117] = {["fg"] = GetString(DAS_FG_SHADO), ["mg"] = GetString(DAS_MG_SHADO), ["ud"] = GetString(DAS_UD_SHADO)}, -- Shadowfen
-	[41 ] = {["fg"] = GetString(DAS_FG_STONE), ["mg"] = GetString(DAS_MG_STONE), ["ud"] = GetString(DAS_UD_STONE)}, -- Stonefalls
-	[19 ] = {["fg"] = GetString(DAS_FG_STORM), ["mg"] = GetString(DAS_MG_STORM), ["ud"] = GetString(DAS_UD_STORM)}, -- Stormhaven
+	[104] = {["fg"] = DAS.Q(DAS_FG_ALIKR), ["mg"] = DAS.Q(DAS_MG_ALIKR), ["ud"] = DAS.Q(DAS_UD_ALIKR)}, -- Alik'r Desert
+	[381] = {["fg"] = DAS.Q(DAS_FG_AURID), ["mg"] = DAS.Q(DAS_MG_AURID), ["ud"] = DAS.Q(DAS_UD_AURID)}, -- Auridon
+	[92 ] = {["fg"] = DAS.Q(DAS_FG_BANGK), ["mg"] = DAS.Q(DAS_MG_BANGK), ["ud"] = DAS.Q(DAS_UD_BANGK)}, -- Bangkorai
+	[57 ] = {["fg"] = DAS.Q(DAS_FG_DESHA), ["mg"] = DAS.Q(DAS_MG_DESHA), ["ud"] = DAS.Q(DAS_UD_DESHA)}, -- Deshaan
+	[101] = {["fg"] = DAS.Q(DAS_FG_EASTM), ["mg"] = DAS.Q(DAS_MG_EASTM), ["ud"] = DAS.Q(DAS_UD_EASTM)}, -- Eastmarch
+	[3  ] = {["fg"] = DAS.Q(DAS_FG_GLENU), ["mg"] = DAS.Q(DAS_MG_GLENU), ["ud"] = DAS.Q(DAS_UD_GLENU)}, -- Glenumbra
+	[383] = {["fg"] = DAS.Q(DAS_FG_GRAHT), ["mg"] = DAS.Q(DAS_MG_GRAHT), ["ud"] = DAS.Q(DAS_UD_GRAHT)}, -- Grahtwood
+	[108] = {["fg"] = DAS.Q(DAS_FG_GREEN), ["mg"] = DAS.Q(DAS_MG_GREEN), ["ud"] = DAS.Q(DAS_UD_GREEN)}, -- Greenshade
+	[58 ] = {["fg"] = DAS.Q(DAS_FG_MALAB), ["mg"] = DAS.Q(DAS_MG_MALAB), ["ud"] = DAS.Q(DAS_UD_MALAB)}, -- Malabal Tor
+	[382] = {["fg"] = DAS.Q(DAS_FG_REAPE), ["mg"] = DAS.Q(DAS_MG_REAPE), ["ud"] = DAS.Q(DAS_UD_REAPE)}, -- Reaper's March
+	[103] = {["fg"] = DAS.Q(DAS_FG_RIFT),  ["mg"] = DAS.Q(DAS_MG_RIFT),  ["ud"] = DAS.Q(DAS_UD_RIFT)},  -- The Rift
+	[20 ] = {["fg"] = DAS.Q(DAS_FG_RIVEN), ["mg"] = DAS.Q(DAS_MG_RIVEN), ["ud"] = DAS.Q(DAS_UD_RIVEN)}, -- Rivenspire
+	[117] = {["fg"] = DAS.Q(DAS_FG_SHADO), ["mg"] = DAS.Q(DAS_MG_SHADO), ["ud"] = DAS.Q(DAS_UD_SHADO)}, -- Shadowfen
+	[41 ] = {["fg"] = DAS.Q(DAS_FG_STONE), ["mg"] = DAS.Q(DAS_MG_STONE), ["ud"] = DAS.Q(DAS_UD_STONE)}, -- Stonefalls
+	[19 ] = {["fg"] = DAS.Q(DAS_FG_STORM), ["mg"] = DAS.Q(DAS_MG_STORM), ["ud"] = DAS.Q(DAS_UD_STORM)}, -- Stormhaven
 }
 
 local tbl = {

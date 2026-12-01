@@ -5,21 +5,21 @@ DAS.subzones[1375] = zoneId -- Embervine
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies, NPC = Druid Gastoc
-	GetString(DAS_MNRCA_RECOV), -- 6890 Recovered Relics, Grove of the Chimera / Chimera
-	GetString(DAS_MNRCA_THREE), -- 6891 Three-Pronged Approach, Grove of the Chimera / Chimera
-	GetString(DAS_MNRCA_SHRIN), -- 6892 Shrines on Shaky Ground, Grove of the Chimera / Chimera
-	GetString(DAS_MNRCA_SUNFL), -- 6878 Sunflower Stamina, Valley of the Watcher / Forest Wraith (Timbershade)
-	GetString(DAS_MNRCA_WAILI), -- 6881 A Wailing Wood, Valley of the Watcher / Forest Wraith (Timbershade)
-	GetString(DAS_MNRCA_MOTHS), -- 6889 The Moth Study, Valley of the Watcher / Forest Wraith (Timbershade)
+	DAS.Q(DAS_MNRCA_RECOV), -- 6890 Recovered Relics, Grove of the Chimera / Chimera
+	DAS.Q(DAS_MNRCA_THREE), -- 6891 Three-Pronged Approach, Grove of the Chimera / Chimera
+	DAS.Q(DAS_MNRCA_SHRIN), -- 6892 Shrines on Shaky Ground, Grove of the Chimera / Chimera
+	DAS.Q(DAS_MNRCA_SUNFL), -- 6878 Sunflower Stamina, Valley of the Watcher / Forest Wraith (Timbershade)
+	DAS.Q(DAS_MNRCA_WAILI), -- 6881 A Wailing Wood, Valley of the Watcher / Forest Wraith (Timbershade)
+	DAS.Q(DAS_MNRCA_MOTHS), -- 6889 The Moth Study, Valley of the Watcher / Forest Wraith (Timbershade)
 	-- Exploration dailies, NPC = Juline Courcelles
-	GetString(DAS_MNRCA_RADIA), -- 6883 Radiant souvenirs, Embervine
-	GetString(DAS_MNRCA_VOLCA), -- 6884 Volcanic Virtuoso, Embervine
-	GetString(DAS_MNRCA_CRITT), -- 6885 Critter Capture, Fauns' Thicket
-	GetString(DAS_MNRCA_FLOWE), -- 6886 Flower Fancier, Fauns' Thicket
-	GetString(DAS_MNRCA_HELPF), -- 6887 Helpful Handbills, Llanshara [locality]
-	GetString(DAS_MNRCA_MARKI), -- 6888 Marking the Path, Y'ffre's Path [locality]
+	DAS.Q(DAS_MNRCA_RADIA), -- 6883 Radiant souvenirs, Embervine
+	DAS.Q(DAS_MNRCA_VOLCA), -- 6884 Volcanic Virtuoso, Embervine
+	DAS.Q(DAS_MNRCA_CRITT), -- 6885 Critter Capture, Fauns' Thicket
+	DAS.Q(DAS_MNRCA_FLOWE), -- 6886 Flower Fancier, Fauns' Thicket
+	DAS.Q(DAS_MNRCA_HELPF), -- 6887 Helpful Handbills, Llanshara [locality]
+	DAS.Q(DAS_MNRCA_MARKI), -- 6888 Marking the Path, Y'ffre's Path [locality]
 	-- Volcanic Vent dailies, NPC = Druid Aishabeh
-	GetString(DAS_MNRCA_VENTS), -- 6899/6901 Imminent Hazard
+	DAS.Q(DAS_MNRCA_VENTS), -- 6899/6901 Imminent Hazard
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies, NPC = Druid Gastoc

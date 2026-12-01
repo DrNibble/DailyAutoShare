@@ -11,29 +11,29 @@ DAS.subzones[1225] = zoneId -- Nchuand-Zel, aye
 
 DAS.shareables[zoneId] = {
 	-- World Boss dailies : NPC = Gwenyfe, aye
-	GetString(DAS_PIKEYS_TREAS), -- 6585
-	GetString(DAS_PIKEYS_GUIDE), -- 6584
-	GetString(DAS_PIKEYS_NAMIR), -- 6556
-	GetString(DAS_PIKEYS_NOTES), -- 6581
-	GetString(DAS_PIKEYS_RUPTU), -- 6582
-	GetString(DAS_PIKEYS_SCHOL), -- 6583
+	DAS.Q(DAS_PIKEYS_TREAS), -- 6585
+	DAS.Q(DAS_PIKEYS_GUIDE), -- 6584
+	DAS.Q(DAS_PIKEYS_NAMIR), -- 6556
+	DAS.Q(DAS_PIKEYS_NOTES), -- 6581
+	DAS.Q(DAS_PIKEYS_RUPTU), -- 6582
+	DAS.Q(DAS_PIKEYS_SCHOL), -- 6583
 	-- Delve dailies : NPC = Bralthahawn, aye
-	GetString(DAS_PIKEYS_MAGIC), -- 6571
-	GetString(DAS_PIKEYS_CONTA), -- 6572
-	GetString(DAS_PIKEYS_TAINT), -- 6567
-	GetString(DAS_PIKEYS_MENAC), -- 6573
-	GetString(DAS_PIKEYS_WITCH), -- 6569
-	GetString(DAS_PIKEYS_TALIS), -- 6557
+	DAS.Q(DAS_PIKEYS_MAGIC), -- 6571
+	DAS.Q(DAS_PIKEYS_CONTA), -- 6572
+	DAS.Q(DAS_PIKEYS_TAINT), -- 6567
+	DAS.Q(DAS_PIKEYS_MENAC), -- 6573
+	DAS.Q(DAS_PIKEYS_WITCH), -- 6569
+	DAS.Q(DAS_PIKEYS_TALIS), -- 6557
 	-- Wayward Guardians dailies : NPC = Ardanir, aye
-	GetString(DAS_PIKEYS_ALONE), -- 6603
-	GetString(DAS_PIKEYS_DEFEN), -- 6604
-	GetString(DAS_PIKEYS_NIGHT), -- 6605
-	GetString(DAS_PIKEYS_LIGHT), -- 6602
-	GetString(DAS_PIKEYS_SHRIN), -- 6606
-	GetString(DAS_PIKEYS_REMNA), -- 6600
-	GetString(DAS_PIKEYS_BURNA), -- 6601
+	DAS.Q(DAS_PIKEYS_ALONE), -- 6603
+	DAS.Q(DAS_PIKEYS_DEFEN), -- 6604
+	DAS.Q(DAS_PIKEYS_NIGHT), -- 6605
+	DAS.Q(DAS_PIKEYS_LIGHT), -- 6602
+	DAS.Q(DAS_PIKEYS_SHRIN), -- 6606
+	DAS.Q(DAS_PIKEYS_REMNA), -- 6600
+	DAS.Q(DAS_PIKEYS_BURNA), -- 6601
 	-- Harrowstorm dailies : NPC = Nelldena, aye
-	GetString(DAS_PIKEYS_STORM), -- 6658 & 6559
+	DAS.Q(DAS_PIKEYS_STORM), -- 6658 & 6559
 }
 DAS.makeBingoTable(zoneId, {
 	-- World Boss dailies : NPC = Gwenyfe, aye
@@ -110,31 +110,31 @@ local prequestName, prequestId
 -- Wayward Guardians dailies prerequisite, aye
 prequestId = 6566
 prequestName = GetQuestName(prequestId) -- A Feast of Souls
-DAS.prequests[GetString(DAS_PIKEYS_REMNA)] = {
+DAS.prequests[DAS.Q(DAS_PIKEYS_REMNA)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_PIKEYS_BURNA)] = {
+DAS.prequests[DAS.Q(DAS_PIKEYS_BURNA)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_PIKEYS_LIGHT)] = {
+DAS.prequests[DAS.Q(DAS_PIKEYS_LIGHT)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_PIKEYS_ALONE)] = {
+DAS.prequests[DAS.Q(DAS_PIKEYS_ALONE)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_PIKEYS_DEFEN)] = {
+DAS.prequests[DAS.Q(DAS_PIKEYS_DEFEN)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_PIKEYS_NIGHT)] = {
+DAS.prequests[DAS.Q(DAS_PIKEYS_NIGHT)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }
-DAS.prequests[GetString(DAS_PIKEYS_SHRIN)] = {
+DAS.prequests[DAS.Q(DAS_PIKEYS_SHRIN)] = {
 	prequestName = prequestName,
 	prequestId   = prequestId,
 }

@@ -2,7 +2,7 @@ DailyAutoShare              = DailyAutoShare or {}
 DAS                         = DailyAutoShare
 DAS_QUEST_IDS               = {}
 DAS.name                    = "DailyAutoShare"
-DAS.version                 = "4.5.0"
+DAS.version                 = "4.6.0"
 DAS.author                  = "manavortex"
 DAS.settings                = {}
 DAS.globalSettings          = {}
@@ -277,13 +277,15 @@ local function OnQuestAdded(eventCode, journalIndex, questName, objectiveName)
 	local zoneId = DAS.GetZoneId()
 	if not DAS.GetActiveIn(zoneId) 			then return end
 	if not GetIsQuestSharable(journalIndex) then return end
-	local shareables = DAS.shareables[zoneId] or {}
-	local bingoIndex = DAS.GetBingoIndexFromQuestName(questName) or 0
+	-- identify the quest by id (language independent); also records unknown quests for discovery
+	local questKey = DAS.RecordQuestAdded(journalIndex) or DAS.ResolveQuestId(GetJournalQuestId(journalIndex))
+	if not questKey or questKey == 0 then return end
+	local bingoIndex = DAS.GetBingoIndexFromQuestName(questKey) or 0
 	DAS.activeBingoIndices[bingoIndex] = true
-	if nil ~= shareables[questName] then
-		DAS.LogQuest(questName, false)
+	if DAS.IsKnownQuestId(questKey) then
+		DAS.LogQuest(questKey, false)
 		zo_callLater(forceRefreshControl, 700)
-  end
+	end
 end
 local questSharePending = false
 local questLoopInterval = 500
@@ -307,9 +309,13 @@ local function OnQuestShared(_, questId)
 	if not (DAS.GetActiveIn()) and DAS.settings.autoAcceptShared  then return end
 	local questName     =  GetOfferedQuestShareInfo(questId)
 	p(zo_strformat("<<1>> \t <<2>>", questId, questName))
+	-- Unknown ids are recorded (see /dasquests) but not accepted. Matching is done by id only,
+	-- never by the translated quest name.
 	local zoneQuestIds  = DAS.questIds[DAS.GetZoneId()] or {}
-	local zoneQuests    = DAS.GetZoneQuests() or {}
-	if not (zoneQuestIds[questId] or DAS_QUEST_IDS[questId] or ZO_IsElementInNumericallyIndexedTable(zoneQuests, questName)) then return end
+	if not (zoneQuestIds[questId] or DAS.IsKnownQuestId(questId)) then
+		DAS.RecordQuestOffer(questId, questName)
+		return
+	end
 	AcceptSharedQuest(questId)
 	em:RegisterForEvent(DAS.name, EVENT_QUEST_ADDED, stopAcceptQuestLoop)
 	zo_callLater(forceRefreshControl, 500)
@@ -337,12 +343,13 @@ local function OnQuestRemoved(_, isCompleted, journalIndex, questName, zoneIndex
 	local zoneId = GetZoneId(zoneIndex)
 	local zoneIds = DAS.questIds[zoneId] or {}
 	-- is it a daily quest, and are we logging?
-	if not ((zoneIds[questId] or DAS_QUEST_IDS[questId]) and DAS.GetActiveIn(zoneId)) then return end
-	DAS.LogQuest(questName, isCompleted)
+	if not ((zoneIds[questId] or DAS.IsKnownQuestId(questId)) and DAS.GetActiveIn(zoneId)) then return end
+	local questKey = DAS.ResolveQuestId(questId)
+	DAS.LogQuest(questKey, isCompleted)
 	-- set auto invite off until the questlog has refreshed
 	local autoInvite = DAS.GetAutoInvite()
 	DAS.SetAutoInvite(false)
-	local bingoIndex = DAS.GetBingoIndexFromQuestName(questName) or 0
+	local bingoIndex = DAS.GetBingoIndexFromQuestName(questKey) or 0
 	DAS.activeBingoIndices[bingoIndex] = false
 	if DAS.trackedIndex == journalIndex then
 		DAS.trackedIndex = 99
@@ -400,6 +407,8 @@ function DailyAutoShare_Initialize(eventCode, addonName)
 	DAS.settings        = ZO_SavedVars:New(             "DAS_Settings", 2, "DAS_Settings", defaults)
 	DAS.globalSettings  = ZO_SavedVars:NewAccountWide(  "DAS_Globals",  2, "DAS_Globals",  defaults)
 	DAS.globalSettings.completionLog = DAS.globalSettings.completionLog or {}
+	DAS.globalSettings.discoveredQuests = DAS.globalSettings.discoveredQuests or {}
+	DAS.LoadDiscoveredQuests()
 	DAS.pdn = GetUnitDisplayName(UNITTAG_PLAYER)
 
 	pointerUpSubzones()
