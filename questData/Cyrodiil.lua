@@ -11,4 +11,6 @@ DAS.questStarter[zoneId] = {
 }
 DAS.questFinisher[zoneId] = DAS.questStarter[zoneId]
 
+DAS.zoneBingoBase[zoneId] = "cyro" -- generic bingo codes for discovered quests: +cyro1, +cyro2, ... or +cyro for any
+
 DAS.questIds[zoneId] = DAS.questIds[zoneId] or {}

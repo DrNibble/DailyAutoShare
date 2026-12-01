@@ -220,5 +220,63 @@ function DAS.LoadDiscoveredQuests()
 	end
 end
 
+--==============================
+--= Generic bingo codes  =======
+--==============================
+-- Discovered quests have no hand-made bingo code. Every zone gets a generic base code
+-- (DAS.zoneBingoBase[zoneId], default "z<zoneId>", e.g. "cyro" for Cyrodiil) and each
+-- discovered quest of that zone is numbered in ascending quest id order:
+--   +cyro1, +cyro2, ...   one specific quest
+--   +cyro                 any discovered quest of the zone
+DAS.zoneBingoBase = DAS.zoneBingoBase or {}
+
+function DAS.GetZoneBingoBase(zoneId)
+	return DAS.zoneBingoBase[zoneId] or ("z" .. tostring(zoneId))
+end
+
+--- Confirmed repeatable quests found in this zone that are not part of the registry,
+--- sorted by quest id so the numbering is stable.
+function DAS.GetDiscoveredZoneQuests(zoneId)
+	zoneId = DAS.subzones[zoneId] or zoneId
+	local ret = {}
+	local discovered = (DAS.globalSettings or {}).discoveredQuests or {}
+	for questId, entry in pairs(discovered) do
+		if entry.confirmed and DAS.discoveredQuestIds[questId] and not DAS.questAlias[questId]
+			and (DAS.subzones[entry.zoneId] or entry.zoneId) == zoneId then
+			table.insert(ret, questId)
+		end
+	end
+	table.sort(ret)
+	return ret
+end
+
+--- Generic bingo code of a discovered quest ("cyro1"), or nil if the quest is not a discovered one.
+function DAS.GetDiscoveredBingoCode(zoneId, questId)
+	for n, id in ipairs(DAS.GetDiscoveredZoneQuests(zoneId)) do
+		if id == questId then return DAS.GetZoneBingoBase(zoneId) .. n end
+	end
+end
+
+--- Maps a chat code to the position of a discovered quest in DAS.GetZoneQuests().
+--- The bare base code ("cyro") returns the first active discovered quest, or the first one.
+function DAS.GetDiscoveredBingoIndex(zoneId, code)
+	if type(code) ~= typeString then return nil end
+	code = code:lower()
+	local base = DAS.GetZoneBingoBase(zoneId):lower()
+	if code:sub(1, #base) ~= base then return nil end
+	local quests = DAS.GetDiscoveredZoneQuests(zoneId)
+	if #quests == 0 then return nil end
+	local offset = #DAS.GetZoneQuests(zoneId) - #quests
+	local suffix = code:sub(#base + 1)
+	if suffix == "" then
+		for n, id in ipairs(quests) do
+			if DAS.activeBingoIndices[offset + n] then return offset + n end
+		end
+		return offset + 1
+	end
+	local n = tonumber(suffix)
+	if n and quests[n] and tostring(n) == suffix then return offset + n end
+end
+
 SLASH_COMMANDS["/dasquests"]      = DAS.PrintDiscoveredQuests
 SLASH_COMMANDS["/dasquests_clear"] = DAS.ClearDiscoveredQuests

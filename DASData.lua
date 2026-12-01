@@ -42,7 +42,12 @@ function DAS.GetZoneQuests(zoneId)
   
   -- check if we're someone's subzone
   zoneId = DAS.subzones[zoneId] or zoneId
-  return evaluateNestedLists(DAS.shareables[zoneId] or {}, zoneId)
+  local ret = evaluateNestedLists(DAS.shareables[zoneId] or {}, zoneId)
+  -- append quests found in-game that are not registered yet (they get generic bingo codes)
+  for _, questId in ipairs(DAS.GetDiscoveredZoneQuests(zoneId)) do
+    table.insert(ret, questId)
+  end
+  return ret
   
 end
 function DAS.questCompleted(id) 
@@ -74,12 +79,14 @@ function DAS.IsQuestActive(questName)
 end
 function DAS.GetBingoIndexFromMessage(messageText)
 	local bingoArray = DAS.bingo[DAS.GetZoneId()]
-	if nil == bingoArray then return end
-	for bingo, questindex in pairs(bingoArray) do
-		if messageText:match(bingo) then
-			return questindex
+	if nil ~= bingoArray then
+		for bingo, questindex in pairs(bingoArray) do
+			if messageText:match(bingo) then
+				return questindex
+			end
 		end
 	end
+	return DAS.GetDiscoveredBingoIndex(DAS.GetZoneId(), messageText)
 end
 function DAS.GetBingoIndexFromQuestName(questName)
 	for questIndex, checkQuestName in pairs(DAS.GetZoneQuests()) do
@@ -95,6 +102,8 @@ function DAS.GetBingoStringFromQuestName(questName)
     local ret = ""
 	local zoneId = DAS.GetZoneId()
 	if index == 99 then return ret end
+	local generic = DAS.GetDiscoveredBingoCode(zoneId, DAS.ResolveQuestId(questName))
+	if generic then return "+" .. generic, index end
 	local bingoArray = DAS.bingo[zoneId] or {}
     for bingoString, bingoIndex in pairs(bingoArray) do
         if bingoIndex == index then ret = bingoString end

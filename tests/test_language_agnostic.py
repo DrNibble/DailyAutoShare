@@ -177,6 +177,24 @@ def main():
     lua.execute("JOURNAL = { [6] = {id = 5756, name = 'x', repeatType = 2} }; DAS.RecordQuestAdded(6)")
     check(lua.eval("DAS.globalSettings.discoveredQuests[5756]") is None, "known quest not recorded")
 
+    # 5b. generic bingo codes per zone for discovered quests (Cyrodiil has no registered quests)
+    for l in ("en", "fr"):
+        lua = rt[l]
+        lua.execute("CURRENT_ZONE = 181; DAS.globalSettings = { discoveredQuests = {} }; DAS.discoveredQuestIds = {}; DAS.activeBingoIndices = {}")
+        lua.execute("JOURNAL = { [1] = {id = 70002, name = 'B Daily', repeatType = 2}, [2] = {id = 70001, name = 'A Daily', repeatType = 2} }")
+        lua.execute("DAS.RecordQuestAdded(1); DAS.RecordQuestAdded(2)")
+        check(lua.eval("#DAS.GetZoneQuests(181)") == 2, l + ": discovered quests appended to the zone list")
+        check(lua.eval("(DAS.GetBingoStringFromQuestName(70001))") == "+cyro1", l + ": generic code of first quest")
+        check(lua.eval("(DAS.GetBingoStringFromQuestName(70002))") == "+cyro2", l + ": generic code of second quest")
+        check(lua.eval("DAS.GetBingoIndexFromMessage('cyro2')") == 2, l + ": chat code -> index")
+        check(lua.eval("DAS.GetDiscoveredBingoIndex(181, 'cyro')") == 1, l + ": base code -> first quest")
+        lua.execute("DAS.activeBingoIndices[2] = true")
+        check(lua.eval("DAS.GetDiscoveredBingoIndex(181, 'cyro')") == 2, l + ": base code prefers the active quest")
+        check(lua.eval("DAS.GetDiscoveredBingoIndex(181, 'cyro9')") is None, l + ": unknown number")
+        # other zones get z<id> and are not polluted
+        check(lua.eval("#DAS.GetZoneQuests(888)") == 14, l + ": other zones unchanged")
+        lua.execute("CURRENT_ZONE = 888")
+
     # 6. registry integrity
     n = rt["en"].eval("(function() local n = 0 for _ in pairs(DAS.questSlots) do n = n + 1 end return n end)()")
     check(n >= 300, "registry has %d slots" % n)
