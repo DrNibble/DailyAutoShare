@@ -720,25 +720,11 @@ local strings  = {
 	DAS_SE_GARD             = "庭園の発掘", -- 6429
 	DAS_SE_FILE             = "Dの文書", -- 6430
 	DAS_SE_AWAK             = "突然の目覚め", -- 6433
-	-- Added from game data
 	DAS_MENU_CB_GOLDR	= "West Weald / ウェスト・ウィールド",
 	-- Not yet translated, English fallback
 	DAS_QUEST_WW_BOSS	= "Lieutenant Agrance", --TRANSLATEME
-	DAS_WWEALD_SPINN	= "Spinning Out", --TRANSLATEME
-	DAS_WWEALD_FATEE	= "Fate-Eater", --TRANSLATEME
-	DAS_WWEALD_TRAIN	= "Training Camp", --TRANSLATEME
-	DAS_WWEALD_BALEF	= "Baleful Bluffs", --TRANSLATEME
-	DAS_WWEALD_RECOL	= "Recollection Rendezvous", --TRANSLATEME
-	DAS_WWEALD_HAZAR	= "Hazardous Waters", --TRANSLATEME
 	DAS_QUEST_WW_EXPL	= "Commandant Salerius", --TRANSLATEME
-	DAS_WWEALD_VENOM	= "Venom Hunt", --TRANSLATEME
-	DAS_WWEALD_LOANR	= "Loan Recall", --TRANSLATEME
-	DAS_WWEALD_TRINK	= "Trinkets from the Reach", --TRANSLATEME
-	DAS_WWEALD_CALAM	= "A Calamitous Error", --TRANSLATEME
-	DAS_WWEALD_STUDY	= "A Study in Tharriker", --TRANSLATEME
-	DAS_WWEALD_RUINO	= "Ruinous Evaluation", --TRANSLATEME
 	DAS_QUEST_WW_INCUR	= "Legionary Jaida", --TRANSLATEME
-	DAS_WWEALD_INCUR	= "Mirrormoor Incursion", --TRANSLATEME
 }
 
 DAS_STRINGS_LOCALE.jp = strings

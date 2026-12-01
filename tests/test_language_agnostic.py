@@ -210,6 +210,17 @@ def main():
         return table.concat(dup, ',') end)()""")
     check(dup == "", "ids registered twice: " + dup)
 
+    # --- LibQuestData is a dependency: used for names the game does not provide ---
+    check("LibQuestData" in " ".join(MANIFEST).split("## DependsOn:")[1].split("\n")[0], "manifest must depend on LibQuestData")
+    lua = rt["fr"]
+    lua.execute('LibQuestData = {effective_lang="fr", quest_names={fr={[5756]="Masse critique LQD"}, en={[5756]="Critical Mass LQD"}}}')
+    lua.execute('DAS.__saved = GetQuestName; GetQuestName = nil')
+    check(lua.eval('DAS.GetQuestName(5756)') in ("Masse critique LQD", "Masse critique"), "name from lib or locale")
+    check(lua.eval('DAS.GetLibQuestName(5756)') == "Masse critique LQD", "lib name in client language")
+    check(lua.eval('DAS.GetLibQuestName(5756, "en")') == "Critical Mass LQD", "lib name in english")
+    lua.execute('GetQuestName = DAS.__saved; LibQuestData = false')
+    check(lua.eval('DAS.GetLibQuestName(5756)') is None, "no crash without the library")
+
     # --- locale file consistency ---
     import re as _re, os as _os
     rx = _re.compile(r'^\s*(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"')
@@ -223,9 +234,10 @@ def main():
     loc = {l: load_loc(l) for l in langs}
     params = lambda v: sorted(_re.findall(r"<<\d+>>", v))
     for l in langs[1:]:
-        missing = [k for k in loc["en"] if k not in loc[l]]
+        # quest names (DAS_<ZONE>_<X>) come from the game / LibQuestData and need not be in every locale
+        missing = [k for k in loc["en"] if k not in loc[l] and k.split("_")[1] in ("MENU", "GUI", "SI", "QUEST", "LIST", "GUILD")]
         # jp has no source for 13 West Weald names: English fallback is expected
-        allowed = {k for k in missing if l == "jp" and k.startswith("DAS_WWEALD_")}
+        allowed = set()
         check(not (set(missing) - allowed), "%s locale lacks keys: %s" % (l, sorted(set(missing) - allowed)[:5]))
         extra = [k for k in loc[l] if k not in loc["en"]]
         check(not extra, "%s locale has unknown keys: %s" % (l, extra[:5]))

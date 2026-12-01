@@ -3,7 +3,7 @@
 ## Version: 4.6.0
 ## APIVersion: 101038
 ## SavedVariables: DAS_Settings DAS_Globals
-## DependsOn: LibAddonMenu-2.0 LibCustomMenu
+## DependsOn: LibAddonMenu-2.0 LibCustomMenu LibQuestData
 ## OptionalDependsOn: pchat rChat
 
 libs/LibCustomTitles.lua

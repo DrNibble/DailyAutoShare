@@ -57,6 +57,19 @@ local function discoveredName(questId)
 	return entry and entry.name
 end
 
+--- Name of a quest from the LibQuestData library (a dependency of this add-on), nil if unknown.
+--- lang defaults to the library's effective language.
+function DAS.GetLibQuestName(questId, lang)
+	local lib = LibQuestData
+	if not lib or type(questId) ~= typeNumber then return nil end
+	local names = lib.quest_names
+	if not names then return nil end
+	local byLang = names[lang or lib.effective_lang or "en"]
+	local name = byLang and byLang[questId]
+	if name and name ~= "" then return name end
+	return nil
+end
+
 --- Display name for a quest key (number) or a legacy name (string, returned as is).
 function DAS.GetQuestName(key)
 	if type(key) ~= typeNumber then return key end
@@ -66,6 +79,7 @@ function DAS.GetQuestName(key)
 		name = GetQuestName(key)
 		if name and name ~= "" then name = zo_strformat("<<1>>", name) else name = nil end
 	end
+	if not name then name = DAS.GetLibQuestName(key) end
 	if not name then
 		local slot = DAS.questSlots[key]
 		if slot and slot.nameStringId then
@@ -95,7 +109,7 @@ function DAS.GetQuestEnglishName(key)
 		end
 		if englishByStringId[slot.nameStringId] then return englishByStringId[slot.nameStringId] end
 	end
-	return DAS.GetQuestName(key)
+	return DAS.GetLibQuestName(key, "en") or DAS.GetQuestName(key)
 end
 
 local legacyIndex
