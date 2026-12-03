@@ -6,8 +6,6 @@
 ## DependsOn: LibAddonMenu-2.0 LibCustomMenu LibQuestData
 ## OptionalDependsOn: pchat rChat
 
-libs/LibCustomTitles.lua
-
 xml/VirtualButtons.xml
 DAS_xml.xml
 
